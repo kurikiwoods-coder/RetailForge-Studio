@@ -6,9 +6,11 @@ function Get-LauncherRuntime {
     [pscustomobject]@{
         Directory = $runtime
         Pins = $pins
+        PythonDirectory = Join-Path $runtime 'python'
         Python = Join-Path $runtime 'python/python.exe'
         Node = Join-Path $runtime "node-v$($pins.node.version)-win-x64/node.exe"
         Pnpm = Join-Path $runtime "pnpm-$($pins.pnpm.version)/package/pnpm.exe"
+        PipWheel = Join-Path $runtime "downloads/$([IO.Path]::GetFileName(([uri]$pins.pip.url).AbsolutePath))"
         Index = Join-Path $Context.Root 'apps/web/dist/index.html'
         Marker = Join-Path $runtime 'launcher-install.json'
     }
@@ -48,24 +50,63 @@ function Get-LauncherInputHash {
     [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($entries -join "`n"))))
 }
 
+function Get-LauncherTreeHash {
+    param([string]$Directory, [int]$MaxEntries, [long]$MaxBytes)
+
+    Assert-LauncherLocalPath $Directory
+    $pending = [Collections.Generic.Stack[IO.DirectoryInfo]]::new()
+    $pending.Push([IO.DirectoryInfo]::new($Directory))
+    $files = [Collections.Generic.List[string]]::new()
+    $entryCount = 0
+    while ($pending.Count) {
+        foreach ($item in $pending.Pop().EnumerateFileSystemInfos()) {
+            $entryCount++
+            if ($entryCount -gt $MaxEntries -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'The installed file tree exceeds its verification limits or contains a redirected path. 安装目录超出核验限制或含重定向路径。'
+            }
+            if ($item -is [IO.DirectoryInfo]) { $pending.Push($item) }
+            else { $files.Add($item.FullName) }
+        }
+    }
+    $files.Sort([StringComparer]::Ordinal)
+    $manifest = [Text.StringBuilder]::new()
+    $totalBytes = 0L
+    foreach ($path in $files) {
+        $stream = [IO.File]::OpenRead($path)
+        try {
+            $totalBytes += $stream.Length
+            if ($totalBytes -gt $MaxBytes) { throw 'The installed file tree exceeds its verification size limit. 安装目录超出大小核验限制。' }
+            $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream))
+        } finally { $stream.Dispose() }
+        $relative = [IO.Path]::GetRelativePath($Directory, $path)
+        $null = $manifest.Append($digest).Append(' ').Append($relative).Append("`n")
+    }
+    [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($manifest.ToString())))
+}
+
 function Get-LauncherInstalledHashes {
     param($Runtime)
 
     $hashes = @{}
-    foreach ($name in 'Python', 'Node', 'Pnpm', 'Index') {
+    foreach ($name in 'Node', 'Pnpm', 'PipWheel') {
         $path = $Runtime.$name
         Assert-LauncherLocalPath $path
-        $hashes[$name] = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+        $stream = [IO.File]::OpenRead($path)
+        try {
+            if ($stream.Length -gt 256MB) { throw 'A runtime file exceeds its verification size limit. 运行时文件超出大小核验限制。' }
+            $hashes[$name] = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream))
+        } finally { $stream.Dispose() }
     }
+    if ($hashes.PipWheel -ne $Runtime.Pins.pip.digest) { throw 'The pip wheel does not match its lock. pip 安装包与锁文件不匹配。' }
+    $hashes.Python = Get-LauncherTreeHash $Runtime.PythonDirectory 6000 256MB
     $dist = Split-Path -Parent $Runtime.Index
+    if (!(Test-Path -LiteralPath $Runtime.Index -PathType Leaf)) { throw 'The frontend index is missing. 前端首页缺失。' }
     $assets = Join-Path $dist 'assets'
+    Assert-LauncherLocalPath $assets
     if (!(Get-ChildItem -LiteralPath $assets -Filter '*.js' -File | Select-Object -First 1)) {
         throw 'The frontend build has no local Vite assets. 前端构建缺少本地资源。'
     }
-    foreach ($asset in (Get-ChildItem -LiteralPath $dist -Recurse -File -Force)) {
-        Assert-LauncherLocalPath $asset.FullName
-        $hashes[[IO.Path]::GetRelativePath($dist, $asset.FullName)] = (Get-FileHash -LiteralPath $asset.FullName -Algorithm SHA256).Hash
-    }
+    $hashes.Frontend = Get-LauncherTreeHash $dist 2000 128MB
     $hashes
 }
 
@@ -78,7 +119,7 @@ function Test-LauncherInstalled {
         $marker = Get-Item -LiteralPath $runtime.Marker -Force -ErrorAction Stop
         if ($marker.PSIsContainer -or $marker.Length -gt 64KB) { return $false }
         $state = Get-Content -Raw -LiteralPath $runtime.Marker | ConvertFrom-Json -AsHashtable
-        if ($state.edition -ne $Context.Edition -or $state.inputs -ne (Get-LauncherInputHash $Context)) { return $false }
+        if ($state.version -ne 2 -or $state.edition -ne $Context.Edition -or $state.inputs -ne (Get-LauncherInputHash $Context)) { return $false }
         $hashes = Get-LauncherInstalledHashes $runtime
         if ($hashes.Count -ne $state.files.Count) { return $false }
         foreach ($name in $hashes.Keys) {
@@ -207,14 +248,16 @@ function Invoke-LauncherInstall {
     if ($service.Status -ne 'Stopped') {
         throw 'Stop or recover the current launcher instance before updating the runtime. 更新运行时前，请停止或恢复当前启动器实例。'
     }
-    Assert-LauncherInstallEnvironment $Context
-    $runtime = Get-LauncherRuntime $Context
-    Assert-LauncherInstallPaths $Context $runtime
-    $inputs = Get-LauncherInputHash $Context
-    Write-LauncherLog "Windows build $([Environment]::OSVersion.Version.Build), PowerShell $($PSVersionTable.PSVersion)."
-    Write-LauncherLog "Pinned runtime versions: Python $($runtime.Pins.python.version), SQLite $($runtime.Pins.sqlite.version), pip $($runtime.Pins.pip.version), Node.js $($runtime.Pins.node.version), pnpm $($runtime.Pins.pnpm.version)."
-    Write-LauncherNetworkStatus $runtime
+    $lease = Enter-LauncherServiceLease $Context
+    if (!$lease) { throw 'The runtime is in use by a launcher service. Stop it before updating. 启动器服务正在使用运行时，请先停止服务。' }
     try {
+        Assert-LauncherInstallEnvironment $Context
+        $runtime = Get-LauncherRuntime $Context
+        Assert-LauncherInstallPaths $Context $runtime
+        $inputs = Get-LauncherInputHash $Context
+        Write-LauncherLog "Windows build $([Environment]::OSVersion.Version.Build), PowerShell $($PSVersionTable.PSVersion)."
+        Write-LauncherLog "Pinned runtime versions: Python $($runtime.Pins.python.version), SQLite $($runtime.Pins.sqlite.version), pip $($runtime.Pins.pip.version), Node.js $($runtime.Pins.node.version), pnpm $($runtime.Pins.pnpm.version)."
+        Write-LauncherNetworkStatus $runtime
         & (Join-Path $Context.Root 'scripts/setup-windows.ps1')
         Assert-LauncherPythonVersion $Context $runtime
         $nodeVersion = Invoke-LauncherDependencyCheck $runtime.Node @('--version') $Context.Root
@@ -225,7 +268,7 @@ function Invoke-LauncherInstall {
         if ($inputs -ne (Get-LauncherInputHash $Context)) {
             throw 'Installation inputs changed while setup was running. 安装过程中源文件发生更改。'
         }
-        $state = @{ edition = $Context.Edition; inputs = $inputs; files = (Get-LauncherInstalledHashes $runtime) }
+        $state = @{ version = 2; edition = $Context.Edition; inputs = $inputs; files = (Get-LauncherInstalledHashes $runtime) }
         $pending = Join-Path $runtime.Directory ('launcher-install-' + [guid]::NewGuid().ToString('N') + '.tmp')
         [IO.File]::WriteAllText($pending, ($state | ConvertTo-Json -Depth 5))
         try { [IO.File]::Move($pending, $runtime.Marker, $true) }
@@ -234,7 +277,7 @@ function Invoke-LauncherInstall {
     } catch {
         Write-LauncherLog "Installation failed ($($_.Exception.GetType().Name)). 安装失败。"
         throw
-    }
+    } finally { $lease.Dispose() }
 }
 
 function Invoke-LauncherRepair {
