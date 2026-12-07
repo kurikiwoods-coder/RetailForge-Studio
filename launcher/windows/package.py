@@ -12,7 +12,7 @@ import sys
 import tarfile
 import tempfile
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY / "scripts"))
@@ -24,6 +24,7 @@ ARCHIVES = {
     "original": "RetailForge-Studio-Original-Windows-x64-V1.0.zip",
     "08j": "RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip",
 }
+PROFILES = {"original": ("data-original", 8764), "08j": ("data-08j", 8765)}
 MANIFEST = "PACKAGE-MANIFEST.json"
 SUMS = "SHA256SUMS.txt"
 CONFIG = "launcher/windows/launcher.config.json"
@@ -82,6 +83,15 @@ def check_paths(paths):
     invalid = [name for name in paths if not PACKAGE_PATH.fullmatch(name)]
     if invalid:
         raise ValueError("Unsupported paths in package: " + ", ".join(sorted(invalid)))
+
+
+def edition_of(files):
+    config = json.loads(files[CONFIG])
+    edition = config["edition"]
+    expected = PROFILES[edition]
+    if config["version"] != VERSION or (config["dataDirectory"], config["port"]) != expected:
+        raise ValueError("The launcher configuration does not match its edition")
+    return edition
 
 
 def git(repository, *args):
@@ -157,7 +167,7 @@ def verify(path, *, expected_commit=None, repository=None):
         raise ValueError("Package checksum list does not match ZIP contents")
     metadata = json.loads(files.pop(MANIFEST))
     check_paths(files)
-    edition = json.loads(files[CONFIG])["edition"]
+    edition = edition_of(files)
     commit = metadata["sourceCommit"]
     if not isinstance(commit, str) or not SOURCE_COMMIT.fullmatch(commit):
         raise ValueError("Missing or invalid package source commit")
@@ -173,7 +183,7 @@ def verify(path, *, expected_commit=None, repository=None):
 def build(repository, revision, output):
     commit = git(repository, "rev-parse", "--verify", f"{revision}^{{commit}}").decode("ascii").strip()
     files = source_files(repository, commit)
-    edition = json.loads(files[CONFIG])["edition"]
+    edition = edition_of(files)
     metadata = package_metadata(edition, commit, files)
     files[MANIFEST] = (json.dumps(metadata, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     files[SUMS] = checksums(files)
@@ -209,7 +219,7 @@ def main():
             result = build(args.repository, args.commit, args.output)
         else:
             result = verify(args.archive, expected_commit=args.commit, repository=args.repository)
-    except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:
+    except (BadZipFile, KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(result, sort_keys=True))
 
