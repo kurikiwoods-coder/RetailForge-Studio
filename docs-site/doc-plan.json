@@ -62,6 +62,8 @@
       "purpose": "Run the pinned Windows setup and first project",
       "category": "how-to",
       "sources": [
+        "README-FIRST.txt",
+        "launcher/windows/Bootstrap.cmd",
         "docs/INSTALLATION.md",
         "SECURITY.md",
         "scripts/setup-windows.ps1",
@@ -865,6 +867,8 @@
       "purpose": "Run the pinned Windows setup and first project",
       "category": "how-to",
       "sources": [
+        "README-FIRST.txt",
+        "launcher/windows/Bootstrap.cmd",
         "docs/INSTALLATION.md",
         "SECURITY.md",
         "scripts/setup-windows.ps1",

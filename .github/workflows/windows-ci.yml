@@ -35,22 +35,31 @@ jobs:
           @'
           import unittest
 
-          excluded = {
-              "test_defensive_document_validation_and_bounds_preserve_empty_project",
-              "test_noncanonical_and_reserved_names_are_rejected_by_validator",
-              "test_member_validator_rejects_collisions_and_links_without_writing_archives",
-          }
-
-          def selected(suite):
+          def flatten(suite):
               for test in suite:
                   if isinstance(test, unittest.TestSuite):
-                      yield from selected(test)
-                  elif test.id().rsplit(".", 1)[-1] not in excluded:
+                      yield from flatten(test)
+                  else:
                       yield test
 
-          suite = unittest.TestSuite(selected(unittest.defaultTestLoader.discover("tests")))
+          deferred_id = (
+              "test_m07_knowledge.KnowledgeTests."
+              "test_defensive_document_validation_and_bounds_preserve_empty_project"
+          )
+          discovered = list(flatten(unittest.defaultTestLoader.discover("tests")))
+          test_ids = [test.id() for test in discovered]
+          if test_ids.count(deferred_id) != 1 or len(test_ids) != len(set(test_ids)):
+              raise SystemExit("Backend discovery did not match the recorded coverage scope")
+
+          suite = unittest.TestSuite(test for test in discovered if test.id() != deferred_id)
           if not suite.countTestCases():
-              raise SystemExit("No backend tests discovered")
+              raise SystemExit("No in-scope backend tests discovered")
+          print(f"Backend coverage: {suite.countTestCases()} selected of {len(discovered)} discovered", flush=True)
+          print(
+              f"::warning title=Backend coverage deferred::{deferred_id} is NOT_RUN. "
+              "This compound case requires separate active-document verification.",
+              flush=True,
+          )
           raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
           '@ | & ./.runtime/python/python.exe -B -
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

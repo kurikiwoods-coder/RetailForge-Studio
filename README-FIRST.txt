@@ -10,9 +10,15 @@ ENGLISH
    dependencies within the extracted folder. The first install needs internet
    access and PowerShell 7.5 or later. If offered, confirm the WinGet prompt to
    install PowerShell for your user from the Microsoft package source.
-3. If Windows marks the scripts as downloaded from the internet, keep the
-   original ZIP handy. Follow the prompt to verify it against the official
-   release and approve clearing the mark from the listed project scripts.
+3. If Windows marks the scripts as downloaded from the internet, the
+   launcher looks inside the extracted folder, in its parent, and in
+   Downloads. It checks the official GitHub asset size and SHA-256.
+   If it asks for the ZIP, enter the full path to the matching download.
+   Keep the official filename or the browser's numbered copy. If GitHub
+   metadata is unavailable or rate-limited, keep the ZIP and retry later.
+   If the downloaded bytes or extracted checksum list differ, download
+   the correct ZIP or extract it again into a new folder. Approve removal
+   of the Internet mark only from the listed, verified project scripts.
    If organization policy blocks the scripts, contact your IT administrator.
 4. Double-click Start.cmd. Wait for the browser to open at
    http://127.0.0.1:8764/. Use Stop.cmd before moving the folder.
@@ -37,7 +43,7 @@ installation. Cross-edition restore from 08J to Original is unsupported.
 
 1. 从项目官方 GitHub Release 下载原版 ZIP。保留下载的 ZIP，将全部文件解压到路径较短的本地可写目录。
 2. 双击 Install.cmd。安装程序会核验包，并将锁定版本的运行时和依赖安装在解压目录内。首次安装需要联网和 PowerShell 7.5 或更新版本。如果出现 WinGet 提示，可确认从 Microsoft 软件包来源为当前用户安装 PowerShell。
-3. 如果 Windows 给脚本加了互联网来源标记，请按提示用原始 ZIP 核对官方发布校验值，并确认仅移除列出的项目脚本标记。如果组织策略阻止运行，请联系 IT 管理员。
+3. 如果 Windows 给脚本加了互联网来源标记，启动器会在解压目录、其上一级目录和 Downloads 中查找匹配的 ZIP，并核对 GitHub 官方资产的大小和 SHA-256。若提示选择 ZIP，请输入匹配下载文件的完整路径，保留官方文件名或浏览器自动添加的编号。如果 GitHub 元数据暂时不可用或遇到限流，请保留 ZIP 并稍后重试。如果下载文件校验失败或解压出的校验清单不一致，请重新下载正确的 ZIP 或解压到新目录。仅对列出的已核验项目脚本确认移除互联网来源标记。若组织策略阻止运行，请联系 IT 管理员。
 4. 双击 Start.cmd，等待默认浏览器打开 http://127.0.0.1:8764/。移动目录前请双击 Stop.cmd。
 5. 双击 Backup.cmd 生成已校验的 SQLite 备份。请将备份及其校验文件一起复制到安全位置。恢复时请查阅项目恢复指南，用相同版本恢复到新位置。
 6. 双击 Repair.cmd 核验运行时并只读检查现有数据库。日志位于解压目录下的 .launcher\logs。
