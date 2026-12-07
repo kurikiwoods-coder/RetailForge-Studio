@@ -53,10 +53,13 @@ goto finish
   "$file=if ($edition -ceq 'original') {'RetailForge-Studio-Original-Windows-x64-V1.0.zip'} elseif ($edition -ceq '08j') {'RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip'} else { throw 'Unknown package edition.' }; " ^
   "$parent=(Get-Item -LiteralPath $root).Parent; $zipPath=@($root,$parent.FullName,(Join-Path $env:USERPROFILE 'Downloads')) | Where-Object { $_ } | ForEach-Object { Join-Path $_ $file } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1; " ^
   "if (!$zipPath) { $zipPath=(Read-Host 'Paste the full path to the original download ZIP').Trim([char]34) }; " ^
-  "$uri='https://api.github.com/repos/kurikiwoods-coder/RetailForge-Studio/releases/tags/windows-launcher-v1.0'; " ^
-  "try { $release=Invoke-RestMethod -Uri $uri -MaximumRedirection 0 -TimeoutSec 20 -Headers @{'Accept'='application/vnd.github+json'} } catch { throw 'Official GitHub release verification is unavailable. Retain the ZIP and try again when connected.' }; " ^
-  "$asset=@($release.assets | Where-Object name -CEQ $file); $zipFile=Get-Item -LiteralPath $zipPath -Force; " ^
-  "if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:[a-fA-F0-9]{64}$' -or $zipFile.Length -ne $asset[0].size -or (Get-FileHash -LiteralPath $zipPath).Hash -ine $asset[0].digest.Substring(7)) { throw 'ZIP does not match the official GitHub release checksum.' }; " ^
+  "$zipFile=Get-Item -LiteralPath $zipPath -Force; $digest='sha256:'+(Get-FileHash -LiteralPath $zipPath).Hash; " ^
+  "$uri='https://api.github.com/repos/kurikiwoods-coder/RetailForge-Studio/releases/tags/windows-launcher-v1.0'; $matched=$false; " ^
+  "foreach ($suffix in '','-rc.1') { " ^
+  "try { $release=Invoke-RestMethod -Uri ($uri+$suffix) -MaximumRedirection 0 -TimeoutSec 10 -OperationTimeoutSeconds 10 -Headers @{'Accept'='application/vnd.github+json'} } catch { continue }; " ^
+  "$asset=@($release.assets | Where-Object name -CEQ $file); " ^
+  "if ($asset.Count -eq 1 -and $asset[0].digest -match '^sha256:[a-fA-F0-9]{64}$' -and $asset[0].digest -eq $digest -and $asset[0].size -eq $zipFile.Length) { $matched=$true; break }; }; " ^
+  "if (!$matched) { throw 'ZIP did not match an official launcher release checksum. Keep the ZIP and retry when connected.' }; " ^
   "$zip=[IO.Compression.ZipFile]::OpenRead($zipPath); " ^
   "try { $entry=$zip.GetEntry('SHA256SUMS.txt'); if (!$entry -or $entry.Length -gt 1048576) { throw 'Invalid ZIP manifest.' }; $reader=[IO.StreamReader]::new($entry.Open()); try { if ($reader.ReadToEnd() -cne $sums) { throw 'Extracted manifest differs from the verified ZIP.' } } finally { $reader.Dispose() } } finally { $zip.Dispose() }; " ^
   "}; " ^
