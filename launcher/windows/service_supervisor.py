@@ -1,10 +1,11 @@
 import ctypes
 import json
+import msvcrt
 import os
 import signal
 import subprocess
 import sys
-import time
+import threading
 from ctypes import wintypes
 from pathlib import Path
 
@@ -23,72 +24,81 @@ def creation_time(process_handle):
     return (created.dwHighDateTime << 32) | created.dwLowDateTime
 
 
-def supervise(port, data_dir, state_dir, instance):
+def watch_shutdown(shutdown, finished, initial_handler):
+    while not finished.wait(0.2):
+        if shutdown.is_file() and signal.getsignal(signal.SIGBREAK) != initial_handler:
+            signal.raise_signal(signal.SIGBREAK)
+            return
+
+
+def serve(port, data_dir, state_dir, instance):
     record = state_dir / "service.json"
     pending = state_dir / f"service-{instance}.tmp"
     starting = state_dir / "service-starting"
     shutdown = state_dir / f"stop-{instance}"
-    command = [
-        sys.executable, "-B", "-m", "apps.api", "serve",
-        "--port", port, "--data-dir", str(data_dir),
-    ]
-    with subprocess.Popen(
-        command, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,
-        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    ) as server:
+    lease_path = state_dir / "service.lease"
+    with lease_path.open("r+b") as lease:
         try:
+            msvcrt.locking(lease.fileno(), msvcrt.LK_LOCK, 1)
+        except OSError:
+            return 1
+        try:
+            try:
+                with starting.open("rb") as reservation:
+                    if reservation.read(33) != instance.encode("ascii"):
+                        return 1
+            except FileNotFoundError:
+                return 1
             with pending.open("x", encoding="utf-8") as output:
                 current_process = ctypes.WinDLL("kernel32").GetCurrentProcess
                 current_process.restype = wintypes.HANDLE
                 json.dump(
                     {
-                        "supervisor": os.getpid(), "supervisorCreated": creation_time(current_process()),
-                        "server": server.pid, "serverCreated": creation_time(server._handle),
-                        "instance": instance, "port": int(port),
+                        "server": os.getpid(), "serverCreated": creation_time(current_process()),
+                        "instance": instance, "port": int(port), "mode": "worker",
                     },
                     output,
                 )
             pending.rename(record)
             starting.unlink()
-            sent_shutdown = False
-            while server.poll() is None:
-                if not sent_shutdown and shutdown.is_file():
-                    try:
-                        server.send_signal(signal.CTRL_BREAK_EVENT)
-                    except OSError:
-                        if server.poll() is None:
-                            time.sleep(0.2)
-                            continue
-                    sent_shutdown = True
-                time.sleep(0.2)
-            return server.returncode
-        except BaseException:
-            if server.poll() is None:
-                try:
-                    server.send_signal(signal.CTRL_BREAK_EVENT)
-                except OSError:
-                    raise
-            raise
+
+            from apps.api.__main__ import main as application_main
+
+            initial_handler = lambda *_: None
+            signal.signal(signal.SIGBREAK, initial_handler)
+            finished = threading.Event()
+            monitor = threading.Thread(
+                target=watch_shutdown, args=(shutdown, finished, initial_handler), daemon=True,
+            )
+            monitor.start()
+            try:
+                sys.argv = [
+                    "apps.api", "serve", "--port", port, "--data-dir", str(data_dir),
+                ]
+                return application_main()
+            finally:
+                finished.set()
+                monitor.join()
         finally:
             pending.unlink(missing_ok=True)
+            msvcrt.locking(lease.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def main():
     mode, port, data, state, instance = sys.argv[1:]
-    if mode == "supervise":
-        return supervise(port, Path(data), Path(state), instance)
+    if mode == "serve":
+        return serve(port, Path(data), Path(state), instance)
+    if mode != "start":
+        return 1
     startup = subprocess.STARTUPINFO()
     startup.dwFlags = subprocess.STARTF_USESHOWWINDOW
     startup.wShowWindow = subprocess.SW_HIDE
-    try:
-        subprocess.Popen(
-            [sys.executable, "-B", __file__, "supervise", port, data, state, instance],
-            creationflags=subprocess.CREATE_NEW_CONSOLE,
-            startupinfo=startup,
-        )
-    except OSError:
-        (Path(state) / "service-starting").unlink(missing_ok=True)
-        raise
+    subprocess.Popen(
+        [sys.executable, "-B", __file__, "serve", port, data, state, instance],
+        creationflags=subprocess.CREATE_NEW_CONSOLE,
+        startupinfo=startup,
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
     return 0
 
 

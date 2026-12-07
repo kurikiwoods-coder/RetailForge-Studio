@@ -4,7 +4,24 @@ function Get-LauncherServicePaths($Context) {
         Script = Join-Path $PSScriptRoot 'service_supervisor.py'
         State = Join-Path $Context.StateDirectory 'service.json'
         Starting = Join-Path $Context.StateDirectory 'service-starting'
+        Lease = Join-Path $Context.StateDirectory 'service.lease'
         Database = Join-Path $Context.DataDirectory 'workbench.sqlite3'
+    }
+}
+
+function Enter-LauncherServiceLease($Context) {
+    $path = (Get-LauncherServicePaths $Context).Lease
+    Assert-LauncherLocalPath $path
+    $lease = [IO.File]::Open($path, 'OpenOrCreate', 'ReadWrite', 'ReadWrite')
+    try {
+        $lease.Lock(0, 1)
+        return $lease
+    } catch [IO.IOException] {
+        $lease.Dispose()
+        return $null
+    } catch {
+        $lease.Dispose()
+        throw
     }
 }
 
@@ -48,7 +65,7 @@ function Get-LauncherServiceStatus {
     Assert-LauncherLocalPath $paths.State
     Assert-LauncherLocalPath $paths.Starting
     $state = Get-Item -LiteralPath $paths.State -Force -ErrorAction SilentlyContinue
-    $starting = Test-Path -LiteralPath $paths.Starting
+    $starting = Get-Item -LiteralPath $paths.Starting -Force -ErrorAction SilentlyContinue
     $status = @{
         Status = 'Stopped'
         Port = [int]$Context.Port
@@ -57,7 +74,24 @@ function Get-LauncherServiceStatus {
         Instance = $null
     }
     if (!$state) {
-        if ($starting) { $status.Status = 'Incomplete' }
+        if (!$starting) { return $status }
+        $status.Status = 'Incomplete'
+        $canClearStarting = $starting.Length -eq 32 -or (
+            $starting.Length -eq 0 -and
+            $starting.LastWriteTimeUtc -lt (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime()
+        )
+        if ($ClearStale -and !$starting.PSIsContainer -and $canClearStarting) {
+            $lease = Enter-LauncherServiceLease $Context
+            if ($lease) {
+                try {
+                    if (!(Test-Path -LiteralPath $paths.State)) {
+                        [IO.File]::Delete($paths.Starting)
+                        $status.Status = 'Stopped'
+                        Write-LauncherLog 'Cleared an interrupted startup reservation. 已清理中断的启动记录。'
+                    }
+                } finally { $lease.Dispose() }
+            }
+        }
         return $status
     }
     if ($state.PSIsContainer -or $state.Length -gt 4096) {
@@ -65,38 +99,56 @@ function Get-LauncherServiceStatus {
     }
     try { $record = Get-Content -Raw -LiteralPath $paths.State | ConvertFrom-Json }
     catch { throw 'The service record is unreadable. Preserve it for troubleshooting. 服务记录无法读取，请保留记录后排查。' }
+    $worker = $record.mode -ceq 'worker'
     if ($record.instance -cnotmatch '\A[0-9a-f]{32}\z' -or
         $record.port -notin @($Context.Port, ($Context.Port + 10000)) -or
-        $record.server -le 0 -or $record.supervisor -le 0 -or
-        $record.serverCreated -le 0 -or $record.supervisorCreated -le 0) {
+        $record.server -le 0 -or $record.serverCreated -le 0 -or
+        (!$worker -and ($record.supervisor -le 0 -or $record.supervisorCreated -le 0))) {
         throw 'The service record is invalid. Preserve it for troubleshooting. 服务记录无效，请保留记录后排查。'
     }
     $status.Port = [int]$record.port
     $status.Instance = [string]$record.instance
-    $status.Server = Get-LauncherVerifiedProcess $record.server $record.serverCreated $paths.Python `
-        (Get-LauncherServiceArguments $Context $status.Port) $record.supervisor
-    $status.Supervisor = Get-LauncherVerifiedProcess $record.supervisor $record.supervisorCreated $paths.Python `
-        @('-B', $paths.Script, 'supervise', "$($status.Port)", $Context.DataDirectory, $Context.StateDirectory, $status.Instance)
-    if ($status.Server -and $status.Supervisor) {
+    $status.Worker = $worker
+    $workerArguments = @('-B', $paths.Script, 'serve', "$($status.Port)", $Context.DataDirectory, $Context.StateDirectory, $status.Instance)
+    if ($worker) {
+        $status.Server = Get-LauncherVerifiedProcess $record.server $record.serverCreated $paths.Python $workerArguments
+    } else {
+        $status.Server = Get-LauncherVerifiedProcess $record.server $record.serverCreated $paths.Python `
+            (Get-LauncherServiceArguments $Context $status.Port) $record.supervisor
+        $workerArguments[2] = 'supervise'
+        $status.Supervisor = Get-LauncherVerifiedProcess $record.supervisor $record.supervisorCreated $paths.Python $workerArguments
+    }
+    if ($status.Server -and ($worker -or $status.Supervisor)) {
         $status.Status = 'Running'
-    } elseif ($status.Server -or $status.Supervisor -or $starting) {
+    } elseif ($status.Server -or $status.Supervisor -or ($starting -and !$worker)) {
         $status.Status = 'Incomplete'
     } else {
         $status.Port = [int]$Context.Port
         if ($ClearStale) {
-            Clear-LauncherServiceRecord $Context $status.Instance
-            Write-LauncherLog 'Removed a stale process record after identity verification. 已核对进程身份并清理失效记录。'
+            $lease = Enter-LauncherServiceLease $Context
+            if (!$lease) {
+                $status.Status = 'Incomplete'
+            } else {
+                try {
+                    Clear-LauncherServiceRecord $Context $status.Instance -Worker:$worker
+                    Write-LauncherLog 'Removed a stale process record after identity verification. 已核对进程身份并清理失效记录。'
+                } finally { $lease.Dispose() }
+            }
         }
     }
     $status
 }
 
-function Clear-LauncherServiceRecord($Context, [string]$Instance) {
+function Clear-LauncherServiceRecord($Context, [string]$Instance, [switch]$Worker) {
     $paths = Get-LauncherServicePaths $Context
     $request = Join-Path $Context.StateDirectory "stop-$Instance"
     foreach ($path in $paths.State, $request) {
         Assert-LauncherLocalPath $path
         [IO.File]::Delete($path)
+    }
+    if ($Worker) {
+        Assert-LauncherLocalPath $paths.Starting
+        [IO.File]::Delete($paths.Starting)
     }
 }
 
@@ -161,11 +213,21 @@ function Invoke-LauncherStart {
     }
     $instance = [guid]::NewGuid().ToString('N')
     Write-LauncherLog "Starting the existing application CLI on port $port / 正在启动。"
-    $reservation = [IO.File]::Open($paths.Starting, 'CreateNew', 'Write', 'None')
-    $reservation.Dispose()
-    $null = Invoke-LauncherDependencyCheck $paths.Python @(
-        '-B', $paths.Script, 'start', "$port", $Context.DataDirectory, $Context.StateDirectory, $instance
-    ) $Context.Root
+    $lease = Enter-LauncherServiceLease $Context
+    if (!$lease) { throw 'Another service or repair is still active. 另一个服务或修复仍在运行。' }
+    $pending = Join-Path $Context.StateDirectory "starting-$instance.tmp"
+    try {
+        $reservation = [IO.File]::Open($pending, 'CreateNew', 'Write', 'None')
+        try { $reservation.Write([Text.Encoding]::ASCII.GetBytes($instance)) }
+        finally { $reservation.Dispose() }
+        [IO.File]::Move($pending, $paths.Starting)
+        $null = Invoke-LauncherDependencyCheck $paths.Python @(
+            '-B', $paths.Script, 'start', "$port", $Context.DataDirectory, $Context.StateDirectory, $instance
+        ) $Context.Root
+    } finally {
+        $lease.Dispose()
+        [IO.File]::Delete($pending)
+    }
     $deadline = [Diagnostics.Stopwatch]::StartNew()
     while ($deadline.Elapsed.TotalSeconds -lt 35) {
         $status = Get-LauncherServiceStatus $Context
@@ -187,8 +249,19 @@ function Invoke-LauncherStop {
         Write-LauncherLog 'No current launcher-owned server. 当前没有由启动器管理的服务。'
         return
     }
-    if ($status.Status -ne 'Running') {
-        throw 'The complete process identity could not be verified. No process was stopped. 无法完整核对进程身份，未停止任何进程。'
+    if ($status.Status -eq 'Incomplete') {
+        if (!$status.Server -or $status.Supervisor -or $status.Worker) {
+            throw 'The complete process identity could not be verified. No process was stopped. 无法完整核对进程身份，未停止任何进程。'
+        }
+        if ($env:RETAILFORGE_LAUNCHER_NONINTERACTIVE -eq '1' -or
+            (Read-Host 'The previous launcher server lost its supervisor. Stop this verified server? / 停止已核验的旧版服务？ [y/N]') -ine 'y') {
+            throw 'Stopping the verified server requires approval. 停止已核验的服务需要确认。'
+        }
+        if (!$status.Server.HasExited) { $status.Server.Kill() }
+        if (!$status.Server.WaitForExit(5000)) { throw 'The verified server is still running. 已核验的进程仍在运行。' }
+        Clear-LauncherServiceRecord $Context $status.Instance
+        Write-LauncherLog 'Stopped the verified previous launcher server. 已停止核验过的旧版启动器服务。'
+        return
     }
     $request = Join-Path $Context.StateDirectory "stop-$($status.Instance)"
     Assert-LauncherLocalPath $request
@@ -205,8 +278,8 @@ function Invoke-LauncherStop {
     } else {
         Write-LauncherLog 'The server exited following a console shutdown signal. 服务在收到关闭信号后退出。'
     }
-    if (!$status.Supervisor.WaitForExit(5000)) { throw 'The service monitor has not exited. 服务监控进程尚未退出。' }
-    Clear-LauncherServiceRecord $Context $status.Instance
+    if ($status.Supervisor -and !$status.Supervisor.WaitForExit(5000)) { throw 'The service monitor has not exited. 服务监控进程尚未退出。' }
+    Clear-LauncherServiceRecord $Context $status.Instance -Worker:$status.Worker
 }
 
 function Invoke-LauncherBackup {
