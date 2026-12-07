@@ -5,6 +5,8 @@ description: Compare the historical edition and the 08J bilingual source package
 
 ## Choose an edition
 
+Windows Launcher V1.0 is undergoing release acceptance. The planned independent archives are `RetailForge-Studio-Original-Windows-x64-V1.0.zip` and `RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip`. Download URLs, exact source revisions and SHA-256 digests will appear here after publication. Both editions provide [double-click installation, startup and repair](../installation/#windows-launcher-v10-pending-publication). The links and checksums below still identify the earlier Public Preview source ZIPs.
+
 Choose a RetailForge Studio Public Preview source ZIP. [Historical R8 downloads](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/tag/r8-public-preview-2026-12-06) retain their original files and digests.
 
 <div class="feature-grid">

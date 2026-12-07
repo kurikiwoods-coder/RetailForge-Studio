@@ -5,6 +5,26 @@ description: Install the pinned Workbench runtime, configure a local data direct
 
 The application preview supports Windows 11 x64 and runs for one user on the local workstation. Use PowerShell 7.5 or later with SHA3-256 support and a short, writable source directory. Use trusted local inputs and keep the database private.
 
+## Windows Launcher V1.0 (pending publication)
+
+The new launcher is undergoing release acceptance. Once published, choose the correct edition in the [Download Center](../downloads/), keep the downloaded ZIP, and extract every file into a new writable local folder. Historical source archives continue to use the PowerShell steps below.
+
+The launcher package provides these action files.
+
+| File | Action |
+| --- | --- |
+| `Install.cmd` | Verify installation files, install pinned dependencies and build the UI |
+| `Start.cmd` | Start the loopback service and open the default browser after a health check |
+| `Stop.cmd` | Verify the identity of this instance and request shutdown |
+| `Backup.cmd` | Create a SQLite snapshot and its SHA-256 sidecar through the existing backup workflow |
+| `Repair.cmd` | Check the runtime, port, frontend build and existing database |
+
+Double-click `Install.cmd` and wait for confirmation, then double-click `Start.cmd`. Initial setup needs at least 1 GB of free space and access to the pinned dependency sources. The application dependencies stay under `.runtime/` in the extracted folder. Setup reuses an existing verified installation. If a compatible PowerShell is missing, approve the prompted WinGet installation from the official Microsoft source or follow Microsoft's PowerShell 7.5+ installation instructions.
+
+If Windows blocks scripts that carry a downloaded-file origin marker, supply the original ZIP when prompted and check its official release checksum. Approve processing the listed project scripts only when system policy permits and you trust their source. Contact IT when organizational policy requires signatures or prohibits scripts. The launcher preserves the global PowerShell policy. Windows SmartScreen may still warn about unsigned files.
+
+Original uses `data-original` and port `8764`. 08J uses `data-08j` and port `8765`. Both data directories are relative to their respective extraction folders. A port conflict prompts for an alternate local port or exits, leaving unrelated processes running. Logs are under `.launcher/logs/`. Use `Stop.cmd` before moving an installation folder. Preserve legacy databases and transfer copies through the existing backup and recovery workflow.
+
 ## Install and launch
 
 1. Open the source root in **PowerShell 7** (`pwsh`).

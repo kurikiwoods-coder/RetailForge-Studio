@@ -5,6 +5,8 @@ description: 比较历史版与 08J 双语源码包，校验 ZIP，并隔离两�
 
 ## 选择版本
 
+Windows Launcher V1.0 正在进行发布验收。计划提供两个独立的 ZIP，`RetailForge-Studio-Original-Windows-x64-V1.0.zip` 与 `RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip`。正式发布后，在此提供下载地址、确切源码版本及 SHA-256。两版均提供[双击安装、启动及修复流程](../installation/#windows-launcher-v10待发布)。下方下载链接和校验值仍对应此前的公开预览源码包。
+
 选择 RetailForge Studio 公开预览源码包。[R8 历史下载](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/tag/r8-public-preview-2026-12-06)保留原先的归档和校验值。
 
 <div class="feature-grid">
