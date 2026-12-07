@@ -48,6 +48,8 @@ Install the browser test dependencies from their separate npm lockfile and use t
 
 The Windows application CI installs pinned runtimes and dependencies, runs backend functional and browser suites, builds and typechecks the frontend, and validates both synthetic fixtures. The docs workflow runs the documentation checks independently. See the repository scripts for exact commands.
 
+Windows application CI runs on pushes to `feature/windows-launcher-original` and on pull requests targeting `main`. The separate launcher workflow builds and verifies the ZIP for the exact candidate commit on a hosted Windows runner. On a clean Windows 11 x64 client, run the launcher smoke test and verify double-click installation and startup in Explorer.
+
 ## Update evidence and documentation with a change
 
 For public behavior, workflow, API, schema, configuration, installation or security changes, use the repository documentation skill and impact assessment. Update the affected pages, diagrams and evidence links. Regenerate affected references, run the docs checks, and review the built pages. In the proposed change include verification steps, any migration or compatibility considerations, and any claimed behavior that still needs verification.
