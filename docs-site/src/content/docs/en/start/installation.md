@@ -7,6 +7,10 @@ The application preview supports Windows 11 x64 and runs for one user on the loc
 
 ## Install and launch
 
+Use a short, writable local path for the extracted package or source checkout. When Windows long-path support is disabled, the setup path can be at most 120 characters. If setup reports a Node.js path length limit, extract the package again or use a source checkout at a shorter path. The bundled Node.js runtime measures its profile path in UTF-8 bytes.
+
+For a Windows Launcher package, follow the edition-specific steps in the included `README-FIRST.txt`. For a source checkout, use the PowerShell steps below.
+
 1. Open the source root in **PowerShell 7** (`pwsh`).
 2. Run setup. It verifies downloads against the Windows runtime lock, installs hash-locked Python packages, installs the frontend from its frozen pnpm lockfile, and builds the Vite application. The first run needs access to the official package sources unless the verified downloads and packages are already available locally.
 3. Start the Workbench, using a dedicated data directory for this first run.
