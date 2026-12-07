@@ -7,7 +7,7 @@ The application preview supports Windows 11 x64 and runs for one user on the loc
 
 ## Windows Launcher V1.0 (pending publication)
 
-The new launcher is undergoing release acceptance. Once published, choose the correct edition in the [Download Center](../downloads/), keep the downloaded ZIP, and extract every file into a new writable local folder. Historical source archives continue to use the PowerShell steps below.
+The new launcher is undergoing release acceptance. Once published, choose the correct edition in the [Download Center](../downloads/), keep the downloaded ZIP, and extract every file into a new, writable local folder with a short path. With Windows long-path support disabled, setup requires a path of 120 characters or fewer. If setup reports the Node.js path length limit, choose a shorter extraction path. Historical source archives continue to use the PowerShell steps below.
 
 The launcher package provides these action files.
 
