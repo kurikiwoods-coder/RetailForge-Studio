@@ -2,7 +2,7 @@ name: Windows CI
 
 on:
   push:
-    branches: [main, feature/08j-bilingual-erp]
+    branches: [main, feature/08j-bilingual-erp, feature/windows-launcher-08j]
   pull_request:
     branches: [main, feature/08j-bilingual-erp]
 
