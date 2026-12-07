@@ -1,0 +1,6 @@
+{
+  "edition": "08j",
+  "version": "1.0",
+  "dataDirectory": "data-08j",
+  "port": 8765
+}
