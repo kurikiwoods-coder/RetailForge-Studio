@@ -34,6 +34,9 @@ jobs:
               }
           }
 
+      - name: Test authoritative release ZIP selection
+        run: ./launcher/windows/tests/release-verification.ps1
+
       - name: Build the scoped package and verify it against Git
         env:
           EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
