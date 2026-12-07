@@ -9,10 +9,9 @@ import re
 import stat
 import subprocess
 import sys
-import tarfile
 import tempfile
 from pathlib import Path
-from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import BadZipFile, ZIP_STORED, ZipFile, ZipInfo
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY / "scripts"))
@@ -94,28 +93,44 @@ def edition_of(files):
     return edition
 
 
-def git(repository, *args):
+def git(repository, *args, input_bytes=None):
     result = subprocess.run(
-        ["git", "-C", str(repository), *args], check=True, stdout=subprocess.PIPE,
+        ["git", "-C", str(repository), *args],
+        input=input_bytes, check=True, stdout=subprocess.PIPE,
     )
     return result.stdout
 
 
 def source_files(repository, commit):
-    archive = git(repository, "archive", "--format=tar", commit)
-    files = {}
+    entries = git(repository, "ls-tree", "-r", "-z", "--full-tree", commit)
+    objects = {}
     folded = set()
-    with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as source:
-        for item in source:
-            if item.isdir() or not package_path(item.name):
-                continue
-            canonical = safe_name(item.name).as_posix()
-            if not item.isfile() or canonical.casefold() in folded:
-                raise ValueError(f"Unsupported or repeated package file: {canonical}")
-            folded.add(canonical.casefold())
-            with source.extractfile(item) as file:
-                files[canonical] = file.read()
-    check_paths(files)
+    for entry in entries.rstrip(b"\0").split(b"\0"):
+        fields, raw_name = entry.split(b"\t", 1)
+        name = raw_name.decode("utf-8", errors="surrogateescape")
+        if not package_path(name):
+            continue
+        canonical = safe_name(name).as_posix()
+        mode, kind, object_id = fields.split()
+        if kind != b"blob" or mode not in {b"100644", b"100755"} or canonical.casefold() in folded:
+            raise ValueError(f"Unsupported or repeated package file: {canonical}")
+        folded.add(canonical.casefold())
+        objects[canonical] = object_id
+    check_paths(objects)
+
+    requested = b"".join(object_id + b"\n" for object_id in objects.values())
+    blobs = io.BytesIO(git(repository, "cat-file", "--batch", input_bytes=requested))
+    files = {}
+    for name, object_id in objects.items():
+        expected = [object_id, b"blob"]
+        header = blobs.readline().split()
+        if len(header) != 3 or header[:2] != expected:
+            raise ValueError(f"Unable to read package blob: {name}")
+        size = int(header[2])
+        content = blobs.read(size)
+        if len(content) != size or blobs.read(1) != b"\n":
+            raise ValueError(f"Incomplete package blob: {name}")
+        files[name] = content
     return files
 
 
@@ -196,7 +211,7 @@ def build(repository, revision, output):
                 member = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
                 member.create_system = 3
                 member.external_attr = (stat.S_IFREG | 0o644) << 16
-                package.writestr(member, contents, compress_type=ZIP_DEFLATED, compresslevel=9)
+                package.writestr(member, contents, compress_type=ZIP_STORED)
         result = verify(staged, expected_commit=commit)
         os.link(staged, target)
     return result
