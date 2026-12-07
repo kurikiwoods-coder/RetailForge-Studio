@@ -1,0 +1,49 @@
+name: Windows Launcher packaging
+
+on:
+  push:
+    branches: [main, feature/08j-bilingual-erp, feature/windows-launcher-original, feature/windows-launcher-08j]
+  pull_request:
+    branches: [main, feature/08j-bilingual-erp]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-package:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out the exact source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Validate PowerShell syntax
+        run: |
+          Get-ChildItem -LiteralPath launcher/windows -Recurse -Filter '*.ps1' | ForEach-Object {
+              $errors = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+              if ($errors.Count) {
+                  $errors | Out-Host
+                  throw "PowerShell parser rejected $($_.Name)."
+              }
+          }
+
+      - name: Build the scoped package and verify it against Git
+        run: |
+          $revision = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $expected = '${{ github.event.pull_request.head.sha || github.sha }}'
+          if ($revision -cne $expected) { throw 'The package source revision differs from the check SHA.' }
+          $output = Join-Path $env:RUNNER_TEMP 'retailforge-launcher'
+          python -B launcher/windows/package.py build --commit $revision --output $output
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $file = Get-ChildItem -LiteralPath $output -Filter '*.zip' -File
+          if (@($file).Count -ne 1) { throw 'Expected exactly one edition archive.' }
+          python -B launcher/windows/package.py verify $file.FullName --commit $revision --repository .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
