@@ -11,7 +11,14 @@ if ($PSVersionTable.PSVersion -lt [version]'7.5' -or -not [Security.Cryptography
 }
 
 $project = Split-Path -Parent $PSScriptRoot
+if ($project.Length -gt 120 -and (Get-ItemPropertyValue -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled -ErrorAction SilentlyContinue) -ne 1) {
+    throw "The installation path has $($project.Length) characters. On this Windows system, extract to a local path with at most 120 characters, such as C:\RetailForge. 当前安装路径长 $($project.Length) 个字符，请解压到不超过 120 个字符的本地路径。"
+}
 $runtime = Join-Path $project '.runtime'
+$profilePath = Join-Path $runtime 'home'
+if ([Text.Encoding]::UTF8.GetByteCount($profilePath) -gt 259) {
+    throw 'The installation path is too long for the bundled Node.js runtime. Extract to a shorter local path, such as C:\RetailForge. 安装路径超过内置 Node.js 的字节长度限制，请解压到较短的本地路径。'
+}
 $versions = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'windows-runtime.lock.json') | ConvertFrom-Json
 $downloads = Join-Path $runtime 'downloads'
 $pythonPath = Join-Path $runtime 'python'
@@ -77,8 +84,8 @@ function Invoke-Pinned([string]$Executable, [string[]]$Arguments, [string]$Direc
         New-Item -ItemType Directory -Force -Path (Join-Path $runtime $name) | Out-Null
     }
     $start.Environment['PATH'] = "$nodePath;$([Environment]::GetEnvironmentVariable('SystemRoot'))\System32"
-    $start.Environment['USERPROFILE'] = Join-Path $runtime 'home'
-    $start.Environment['HOME'] = Join-Path $runtime 'home'
+    $start.Environment['USERPROFILE'] = $profilePath
+    $start.Environment['HOME'] = $profilePath
     $start.Environment['LOCALAPPDATA'] = Join-Path $runtime 'localappdata'
     $start.Environment['APPDATA'] = Join-Path $runtime 'appdata'
     $start.Environment['TEMP'] = Join-Path $runtime 'temp'
@@ -135,21 +142,28 @@ try {
 $python = Join-Path $pythonPath 'python.exe'
 $node = Join-Path $nodePath 'node.exe'
 $pnpm = Join-Path $pnpmPath 'package\pnpm.exe'
-$pnpmTemporary = Join-Path $runtime ('pnpm-verify-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $pnpmTemporary | Out-Null
+$verifiedPnpm = Join-Path $runtime ('pnpm-verify-' + [guid]::NewGuid().ToString('N') + '.tmp')
 try {
-    & "$env:SystemRoot\System32\tar.exe" -xf $pnpmTar -C $pnpmTemporary package/pnpm.exe
-    $verifiedPnpm = Join-Path $pnpmTemporary 'package/pnpm.exe'
+    $compressed = [IO.Compression.GZipStream]::new([IO.File]::OpenRead($pnpmTar), [IO.Compression.CompressionMode]::Decompress)
+    try {
+        $archive = [System.Formats.Tar.TarReader]::new($compressed, $true)
+        try {
+            do { $entry = $archive.GetNextEntry() } while ($entry -and $entry.Name -cne 'package/pnpm.exe')
+            if (!$entry -or $entry.EntryType -ne [System.Formats.Tar.TarEntryType]::RegularFile -or
+                $entry.Length -le 0 -or $entry.Length -gt 256MB) {
+                throw 'The verified pnpm archive does not contain a valid package/pnpm.exe.'
+            }
+            $binary = [IO.File]::Open($verifiedPnpm, [IO.FileMode]::CreateNew)
+            try { $entry.DataStream.CopyTo($binary) }
+            finally { $binary.Dispose() }
+        } finally { $archive.Dispose() }
+    } finally { $compressed.Dispose() }
     if (!(Test-Path -LiteralPath $pnpm -PathType Leaf) -or (Get-Digest $verifiedPnpm SHA256) -ne (Get-Digest $pnpm SHA256)) {
-        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $pnpm) | Out-Null
-        Copy-Item -LiteralPath $verifiedPnpm -Destination $pnpm -Force
+        $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($pnpm))
+        [IO.File]::Move($verifiedPnpm, $pnpm, $true)
     }
 } finally {
-    [IO.File]::Delete((Join-Path $pnpmTemporary 'package/pnpm.exe'))
-    if ([IO.Directory]::Exists((Join-Path $pnpmTemporary 'package'))) {
-        [IO.Directory]::Delete((Join-Path $pnpmTemporary 'package'))
-    }
-    [IO.Directory]::Delete($pnpmTemporary)
+    [IO.File]::Delete($verifiedPnpm)
 }
 $site = Join-Path $pythonPath 'packages'
 $pathFile = Join-Path $pythonPath $pythonPathFile

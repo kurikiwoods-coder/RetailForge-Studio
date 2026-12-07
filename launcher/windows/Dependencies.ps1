@@ -208,9 +208,6 @@ function Assert-LauncherInstallEnvironment {
     if ($disk.DriveType -ne [IO.DriveType]::Fixed -or $disk.AvailableFreeSpace -lt 1GB) {
         throw 'Extract to a writable local drive with at least 1 GB free. 请解压至至少有 1 GB 可用空间的本地固定磁盘。'
     }
-    if (!(Test-Path -LiteralPath (Join-Path $env:SystemRoot 'System32/tar.exe') -PathType Leaf)) {
-        throw 'Windows tar.exe is missing. Restore the Windows component and retry. Windows tar.exe 缺失，请恢复系统组件后重试。'
-    }
 }
 
 function Write-LauncherNetworkStatus {
