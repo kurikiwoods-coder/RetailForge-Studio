@@ -48,6 +48,8 @@ Install the browser test dependencies from their separate npm lockfile and use t
 
 The Windows application CI installs pinned runtimes and dependencies, runs backend functional and browser suites, builds and typechecks the frontend, and validates both synthetic fixtures. The docs workflow runs the documentation checks independently. See the repository scripts for exact commands.
 
+Windows application CI covers pushes to `08j` and pull requests targeting it. The run reports the selected backend count and marks the G3 compound active-document case as `NOT_RUN`, pending separate verification. Read the [dual-edition maintenance policy](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/08j/docs/architecture/DUAL-EDITION-MAINTENANCE.md) before synchronizing a shared change to the other branch.
+
 ## Update evidence and documentation with a change
 
 For public behavior, workflow, API, schema, configuration, installation or security changes, use the repository documentation skill and impact assessment. Update the affected pages, diagrams and evidence links. Regenerate affected references, run the docs checks, and review the built pages. In the proposed change include verification steps, any migration or compatibility considerations, and any claimed behavior that still needs verification.
