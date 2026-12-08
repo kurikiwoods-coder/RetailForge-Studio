@@ -85,6 +85,10 @@ After installation, start the application from the source directory.
 
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
 
+## Backup and recovery
+
+Run `Backup.cmd` and keep the SQLite backup with its SHA-256 sidecar. Restore into a fresh 08J data directory and check the restored records. Synthetic tests verified migration of an Original schema 15 backup into 08J schema 16. Keep the Original backup for rollback. Restoration from 08J to Original is unsupported. [Recovery guide](docs-site/src/content/docs/en/guides/recovery.md)
+
 ## Documentation
 
 Read the published documentation in [English](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/RetailForge-Studio/). You can also [read the source pages](docs-site/src/content/docs/), [build the site locally](docs-site/README.md) or consult the [dual-edition maintenance policy](docs/architecture/DUAL-EDITION-MAINTENANCE.md).
@@ -99,6 +103,11 @@ Read the published documentation in [English](https://kurikiwoods-coder.github.i
 ## API and database references
 
 [FastAPI operations and schemas](docs-site/src/content/docs/en/reference/api.md) · [SQLite schema, relationships and migrations](docs-site/src/content/docs/en/reference/database.md) · [Configuration, CLI and export formats](docs-site/src/content/docs/en/reference/operations.md)
+
+## Operating the Windows preview
+
+- [Data privacy and handling](docs/security/DATA-PRIVACY-AND-HANDLING.md) · [Update and rollback](docs/operations/UPDATE-AND-ROLLBACK-POLICY.md)
+- [Windows distribution trust](docs/release/WINDOWS-DISTRIBUTION-TRUST.md) · [Windows compatibility matrix](docs/operations/WINDOWS-COMPATIBILITY-MATRIX.md)
 
 ## Security and known limitations
 
