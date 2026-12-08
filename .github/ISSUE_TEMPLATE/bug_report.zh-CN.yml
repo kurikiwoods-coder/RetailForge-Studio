@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         请使用合成数据，并从日志和截图中移除客户数据、私有路径及凭据。
-        疑似漏洞请先阅读[安全政策](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.zh-CN.md)。
+        疑似漏洞请先阅读[安全政策](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/SECURITY.zh-CN.md)。
   - type: dropdown
     id: area
     attributes:

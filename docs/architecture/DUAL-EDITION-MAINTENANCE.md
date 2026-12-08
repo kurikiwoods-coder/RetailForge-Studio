@@ -31,6 +31,12 @@ Synchronize an edition-only change only after reviewing an explicit shared requi
 
 ## Versions and releases
 
+| Status | Evidence |
+| --- | --- |
+| `PUBLIC_SOURCE_AVAILABLE` | The edition source is publicly accessible at a verified Git commit. |
+| `PREVIEW_AVAILABLE` | A prerelease contains independently verified artifacts linked to their source commits. Outstanding checks are recorded. |
+| `STABLE_RELEASED` | All stable acceptance gates passed and the stable release assets have been verified. |
+
 Use semantic product versions `MAJOR.MINOR.PATCH`. An edition label stays separate from the version. For example, `1.0.0 · 08J Bilingual Edition` labels the edition without making the stable build a SemVer prerelease. Reserve suffixes such as `-rc.3` for prerelease versions. Existing V1.0 RC artifacts retain their published filenames and bytes.
 
 Each new package records the product, edition, version, exact source commit, build identifier and Windows architecture. Match these fields in its filename, internal metadata and release notes. Build and verify each package independently. Use one release page with both edition ZIPs, a manifest recording both commit SHAs and both SHA-256 values, and a checksum file for independent downloads. For a stable pair, use distinct annotated source tags such as `v1.0.0-original` and `v1.0.0-08j`, with each pointing to its own tested source. Preserve existing release assets and tags.
