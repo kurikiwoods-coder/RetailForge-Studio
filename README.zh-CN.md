@@ -17,7 +17,7 @@
 
 原版源码分支维护原有应用。08J 双语版源码分支提供简体中文与英文切换及本地化操作流程。Windows 启动器请从 RC.3 预发布页下载，该页面列出两版 ZIP、对应的源码提交、SHA-256 校验值和验收证据。
 
-RC.3 是公开预览。G3 复合文档安全用例及 G8、G9 独立干净 Windows 11 标准用户安装检查仍待完成。两版同时使用时，请分别使用独立的安装目录、数据目录和端口。
+RC.3 是公开预览。已在 Windows 开发机上验证 CMD 安装和启动。G8、G9 所要求的独立干净 Windows 11 标准用户验收及文件资源管理器双击安装验收仍待完成，G3 复合文档安全用例也尚未执行。两版同时使用时，请分别使用独立的安装目录、数据目录和端口。
 
 ## 应用截图
 
@@ -65,7 +65,7 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 
 ## 安装
 
-在 Windows 11 x64 上从 [Windows 启动器 RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) 下载并保留 08J 双语版 ZIP。解压到路径较短的本地可写目录，查看包内的 `README-FIRST.txt`，了解安装条件、更新、备份与恢复步骤。在解压目录中依次双击 `Install.cmd` 和 `Start.cmd`。08J 打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)。首次安装需要联网及 PowerShell 7.5 或更新版本。
+在 Windows 11 x64 上从 [Windows 启动器 RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) 下载并保留 08J 双语版 ZIP。按发布页校验值核对 SHA-256，再解压到路径较短、可写的新建目录。阅读包内的 `README-FIRST.txt`，了解安装条件、更新、备份与恢复步骤。在解压目录打开命令提示符，运行 `Install.cmd`，看到成功提示后运行 `Start.cmd`。08J 打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)。首次安装需要联网及 PowerShell 7.5 或更新版本。
 
 从源码开发时，将所需分支克隆或下载到路径较短且可写的目录。使用支持 SHA3-256 的 PowerShell 7.5 或更新版本，在源码目录执行下列命令。
 
