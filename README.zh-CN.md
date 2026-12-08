@@ -7,7 +7,7 @@
 [![08j 分支的 Windows CI](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=08j)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
 [![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
-**公开预览。** 支持 Windows 11 x64 上的单用户本地运行。请使用可信输入文件，并让应用保持在本机回环地址。
+**开发预览 · 个人项目。** 源码已公开，原版和 08J 双语版独立维护。预览版面向 Windows 11 x64 的本地单用户。请使用可信输入文件，并让应用保持在本机回环地址。
 
 [安装](#安装) · [快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
 
@@ -17,7 +17,7 @@
 
 原版源码分支维护原有应用。08J 双语版源码分支提供简体中文与英文切换及本地化操作流程。Windows 启动器请从 RC.3 预发布页下载，该页面列出两版 ZIP、对应的源码提交、SHA-256 校验值和验收证据。
 
-RC.3 是公开预览。已在 Windows 开发机上验证 CMD 安装和启动。G8、G9 所要求的独立干净 Windows 11 标准用户验收及文件资源管理器双击安装验收仍待完成，G3 复合文档安全用例也尚未执行。两版同时使用时，请分别使用独立的安装目录、数据目录和端口。
+已运行应用、打包及文档自动化 CI。RC.3 已在 Windows 开发机上通过 CMD 安装和启动检查。G8、G9 所要求的独立干净 Windows 11 标准用户验收及文件资源管理器双击安装验收、G3 复合文档安全用例和 G12 稳定版完整回归仍待完成。项目仍处于开发预览阶段，稳定版 V1.0 尚待验收。两版同时使用时，请分别使用独立的安装目录、数据目录和端口。
 
 ## 应用截图
 

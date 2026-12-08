@@ -7,7 +7,7 @@ An open-source workbench for retail ERP presales and solution design. Connect st
 [![Windows CI on 08j](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=08j)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
 [![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
-**Public Preview.** For one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
+**Development Preview — Personal Project.** The source is public. Original and the 08J Bilingual Edition are maintained separately. This preview runs on Windows 11 x64 for one local user. Use trusted inputs and keep the application on loopback.
 
 [Install](#installation) · [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
 
@@ -17,7 +17,7 @@ An open-source workbench for retail ERP presales and solution design. Connect st
 
 The Original source branch tracks the original application. The 08J Bilingual source branch adds English and Simplified Chinese language switching and localized workflows. Download the Windows launchers from the RC.3 prerelease, which lists both ZIPs, their exact source commits, SHA-256 values and acceptance evidence.
 
-RC.3 is a Public Preview. CMD installation and startup passed on a Windows development host. Independent clean Windows 11 standard-user and Explorer double-click installation acceptance (G8 and G9), and the G3 compound document security case, remain open. Use separate install folders, data folders and ports when running both editions.
+Automated application, packaging and documentation CI has run. RC.3 passed CMD installation and startup checks on a Windows development host. Independent clean Windows 11 standard-user and Explorer double-click installation acceptance (G8 and G9), the G3 compound document security case and the complete G12 stable-release regression remain open. The project is still a development preview. Stable V1.0 remains pending. Use separate install folders, data folders and ports when running both editions.
 
 ## Application screenshots
 

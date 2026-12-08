@@ -50,6 +50,8 @@ The Windows application CI installs pinned runtimes and dependencies, runs backe
 
 Windows application CI covers pushes to `08j` and pull requests targeting it. The run reports the selected backend count and marks the G3 compound active-document case as `NOT_RUN`, pending separate verification. Read the [dual-edition maintenance policy](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/08j/docs/architecture/DUAL-EDITION-MAINTENANCE.md) before synchronizing a shared change to the other branch.
 
+The separate launcher workflow builds and verifies the ZIP for the exact candidate commit on a hosted Windows runner. On a clean Windows 11 x64 client, run the launcher smoke test and verify double-click installation and startup in Explorer.
+
 ## Update evidence and documentation with a change
 
 For public behavior, workflow, API, schema, configuration, installation or security changes, use the repository documentation skill and impact assessment. Update the affected pages, diagrams and evidence links. Regenerate affected references, run the docs checks, and review the built pages. In the proposed change include verification steps, any migration or compatibility considerations, and any claimed behavior that still needs verification.
