@@ -2,11 +2,11 @@
 
 # 参与贡献
 
-可复现的缺陷和会改变项目范围的提议请提交 [GitHub 议题](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/issues/new/choose)。安装与操作问题请参阅[使用支持](SUPPORT.zh-CN.md)，疑似漏洞请遵循[安全政策](SECURITY.zh-CN.md)。
+可复现的缺陷和会改变项目范围的提议请提交 [GitHub 议题](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues/new/choose)。安装与操作问题请参阅[使用支持](SUPPORT.zh-CN.md)，疑似漏洞请遵循[安全政策](SECURITY.zh-CN.md)。
 
 ## 准备变更
 
-1. 从适合该变更的分支起步。命名示例包括 `docs/clarify-restore`、`fix/report-export` 和 `feat/workflow-name`。
+1. 原版变更从 `main` 开始，08J 双语版变更从 `08j` 开始，并向对应分支提交 PR。两版共享的改动请遵循[双版本维护政策](docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。
 2. 按[锁定版本的开发配置](DEVELOPMENT.zh-CN.md)准备环境。使用合成示例和可丢弃的数据目录。客户记录、令牌、本地配置、数据库副本和生成产物应留在提交之外。
 3. 控制变更范围。遵循相邻文件的代码风格，保持迁移有序编号。修改复用代码时保留上游署名。
 4. 提交标题使用简短的动词短语和类型前缀，例如 `docs: clarify the restore check` 或 `fix: retain the selected report revision`。

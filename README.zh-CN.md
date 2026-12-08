@@ -1,161 +1,80 @@
 简体中文 | [English](README.md)
 
-[原始应用源码（main 分支）](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [08J 双语应用源码](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j)
+![RetailForge Studio 标志](docs/assets/brand/retailforge-icon.svg)
 
-![RetailForge 模块化 F 标志](docs/assets/brand/retailforge-icon.svg)
+# RetailForge Studio — Original Edition 原版
 
-# RetailForge Studio
+面向零售 ERP 售前与方案工程的本地优先工作台，供售前顾问、业务分析师和解决方案架构师整理调研证据、形成需求与方案决策，并产出可审阅的交付物。
 
-**从复杂业务到工程化解决方案。**
+[下载 Original RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-Original-Windows-x64-V1.0.zip) · [08J 双语版](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j) · [文档站](https://kurikiwoods-coder.github.io/RetailForge-Studio/)
 
-RetailForge Studio 是面向零售 ERP 售前与方案工程的开源本地工作台。将调研证据关联到业务需求、适配差距决策、流程设计和经过评审的解决方案建议书。
+[![main 分支 Windows CI](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml) · [MIT 许可证](LICENSE)
 
-**开发预览 · 个人项目。** 原版和 08J 双语版均公开源代码并独立维护。两版均已通过 Windows 自动化 CI。独立的干净 Windows 11 环境安装验证和复合文档安全测试仍待完成。稳定版 V1.0 尚未发布。
+**公开预览 · 个人开源项目。** 在 Windows 11 x64 上运行，供单个用户通过本机回环地址使用。
 
-公开预览支持 Windows 11 x64 上的单用户本地运行。请使用可信输入文件，并让应用保持在本机回环地址。
+## 主要功能
 
-## 下载
+![Original 原版项目工作区，使用合成零售记录](docs-site/public/product/retailforge/dashboard-en.webp)
 
-[Windows Launcher V1.0 RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) 提供原版和 08J 双语版 ZIP。RC.3 已通过 Windows 开发主机上的 CMD 安装与启动检查。干净环境的标准用户验收、资源管理器双击安装验收及复合主动文档测试仍待完成。
+- **调研与评估。** 界定范围，记录客户与干系人，收集证据，搜索本地知识，按版本化规则评估成熟度。
+- **需求与分析。** 将需求追溯到证据，记录适配差距（Fit-Gap）决策，并比较成本、收益、ROI 和回收期。
+- **设计与交付。** 记录 AS-IS 和 TO-BE 流程，审阅并批准解决方案提案与报告，然后下载已批准的交付物。
 
-- [**下载原版 ZIP**](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-Original-Windows-x64-V1.0.zip) · 源码 `d518c47`。
-- [**下载 08J 双语版 ZIP**](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip) · 源码 `8fc208c`。
+[首个项目教程](docs-site/src/content/docs/tutorial/first-workflow.md) · [截图集](docs/SCREENSHOT-INVENTORY.zh-CN.md)
 
-| Windows Launcher RC.3 ZIP | SHA-256 |
-| --- | --- |
-| 原版 | `d998a2fdb9bff47c9b48c639c1b96cc2616f93491e51d0bbc6e488a0c5f29d1d` |
-| 08J 双语版 | `ebe72df5cdc7b90f5a7711d4c08617dc6f91bc74331cbffbd699024aa917e116` |
+## 选择版本
 
-[R8 历史下载](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/r8-public-preview-2026-12-06)继续提供原先的归档和 SHA-256。
-
-[下载中心](docs-site/src/content/docs/start/downloads.md) · [版本对照](docs-site/src/content/docs/project/versions.md) · [Windows 安装](docs-site/src/content/docs/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases) · [问题反馈](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues)
-
-[快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
-
-[![main 分支的 Windows CI](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
-[![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
-
-## 应用截图
-
-[![RetailForge Studio 项目工作区，展示合成零售数据](docs-site/public/product/retailforge/dashboard-zh.webp)](docs-site/public/product/retailforge/dashboard-zh.webp)
-
-截图来自 Windows 11 上 Microsoft Edge 中运行的 RetailForge Studio，使用合成零售数据。[创建项目](docs-site/public/product/retailforge/project-creation.webp) · [需求与追溯](docs-site/public/product/retailforge/requirements.webp) · [适配差距评审](docs-site/public/product/retailforge/fit-gap.webp) · [流程设计](docs-site/public/product/retailforge/process-design.webp) · [方案评审](docs-site/public/product/retailforge/solution-design.webp) · [报告导出](docs-site/public/product/retailforge/report-export.webp) · [英文工作区](docs-site/public/product/retailforge/dashboard-en.webp)
-
-[浏览 R8 应用截图](docs/SCREENSHOT-INVENTORY.zh-CN.md) · [打开七秒 R8 门店收货演示 GIF](docs/screenshots/workbench-process-demo.gif)
-
-## 项目简介
-
-RetailForge Studio 支持在同一台工作站上进行零售 ERP 售前与方案设计。早期公开版本使用 Retail Solution Workbench 名称。
-
-## 项目用途
-
-零售项目中的调研证据、需求、成本和决策通常分散在多个文件中。工作台将这些记录关联起来，让评审人员能追溯评估使用的证据、选择能力的依据，以及报告或解决方案建议书采用的修订版本。本项目为个人开源项目，目前以源码预览形式提供。
-
-## 适用人群
-
-零售 ERP 售前顾问、业务分析师与解决方案架构师可以使用工作台整理巡店记录、干系人访谈和试点决策。
-
-## 核心功能
-
-- **项目范围。** 管理客户、干系人、门店范围和假设。
-- **调研与知识。** 保存来源和证据，导入可信文档并检索本地引用。
-- **评估与需求。** 按带版本的标准评估成熟度，核对覆盖率并追踪需求修订和依赖。
-- **适配差距。** 对照需求评估候选产品能力，记录分类和评审决策。
-- **财务情景。** 比较总拥有成本（TCO）、收益、投资回报率（ROI）和投资回收期。
-- **设计与产物。** 保存 AS-IS 与 TO-BE 流程修订，批准解决方案建议书和报告，并下载带版本的产物。
-- **恢复。** 用 CLI 核验本地 SQLite 备份并恢复到新目录。
-
-## 系统架构
-
-**本地请求链路** · 浏览器界面 → 本机回环 FastAPI → Python 领域服务 → SQLite
-
-Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记录、证据、附件和产物写入 SQLite 前，校验项目范围及固定引用的修订。标准手工流程使用这些本地组件。可选的 Ollama 集成使用单独配置的本地端点。[仓库架构](docs/ARCHITECTURE.zh-CN.md) · [架构指南](docs-site/src/content/docs/architecture/system.md) · [系统上下文图源](docs-site/diagrams/zh/system-context.mmd)
-
-## 业务流程
-
-建立 **Northstar Market** 客户以及**门店收货试点**项目。登记一场关于到货差异的虚构访谈，完成零售业务成熟度评分，并将同一份证据关联到库存需求。评审一项示例能力，对比试点成本与收益，保存当前及建议的流程修订。根据经评审的输入批准解决方案建议书和报告，然后下载批准后的产物。
-
-## 技术栈
-
-| 范围 | 技术 |
-| --- | --- |
-| 前端 | React、TypeScript、Vite |
-| 后端与 CLI | FastAPI、Python |
-| 数据存储 | SQLite 与编号迁移 |
-| 文档 | Astro、Starlight、Mermaid |
-| 浏览器检查 | Microsoft Edge、Playwright |
-
-## 版本对照
-
-| 范围 | 原版 | 08J 双语版 |
+| 版本 | 语言 | 启动器默认数据目录和地址 |
 | --- | --- | --- |
-| 界面语言 | 默认英文，可切换简体中文 | 默认简体中文，中英文覆盖更广 |
-| 业务流程 | 调研、需求、适配差距、财务情景、流程设计和经评审的导出 | 保留核心流程，扩大问卷、评分、错误提示和导出的双语覆盖 |
-| R8 备份数据结构 | SQLite schema 15 | SQLite schema 16 |
+| **Original 原版**（`main`） | 默认英语，可切换到简体中文 | `data-original` · `http://127.0.0.1:8764/` |
+| [08J 双语版](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j) | 默认简体中文，扩展了问卷、评分、API 错误及已支持导出的中英文覆盖 | `data-08j` · `http://127.0.0.1:8765/` |
 
-[比较两版功能与源代码参考](docs-site/src/content/docs/project/versions.md)。
+两版独立维护。并行运行时，请使用不同的安装、数据和备份目录，以及不同的端口。[版本比较](docs-site/src/content/docs/project/versions.md) · [RC.3 发布页](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3)
 
-## 安装
+## 在 Windows 上安装
 
-在 Windows 11 x64 上从[下载中心](docs-site/src/content/docs/start/downloads.md)选择版本，先校验 ZIP 的 SHA-256，再解压到路径较短、可写的新建目录。阅读包内的 `README-FIRST.txt`，从命令提示符运行 `Install.cmd`，看到成功提示后运行 `Start.cmd`。
+1. 在 Windows 11 x64 上下载 [Original 原版 ZIP](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-Original-Windows-x64-V1.0.zip)。RC.3 构建自 [`d518c47622cbdf94649915ad51219e35ce3cda48`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/d518c47622cbdf94649915ad51219e35ce3cda48)。源码分支可独立更新。
+2. 用[发布校验文件](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/SHA256SUMS.txt)核对 ZIP 的 SHA-256。
 
-从分支源码开发时，使用支持 SHA3-256 的 PowerShell 7.5 或更高版本，在源码目录运行：
+   ~~~powershell
+   Get-FileHash -LiteralPath '.\RetailForge-Studio-Original-Windows-x64-V1.0.zip' -Algorithm SHA256
+   ~~~
 
-~~~powershell
-./scripts/setup-windows.ps1
-~~~
+   预期 SHA-256 `d998a2fdb9bff47c9b48c639c1b96cc2616f93491e51d0bbc6e488a0c5f29d1d`
+3. 保留已校验的 ZIP。以标准用户身份将全部文件解压到固定本地磁盘上路径较短的可写目录，阅读 `README-FIRST.txt`。在解压目录中打开命令提示符，先运行 `Install.cmd`，再运行 `Start.cmd`。首次安装需要支持 SHA3-256 的 PowerShell 7.5+、至少 1 GiB 可用空间，且无缓存时需要访问锁定依赖的来源。
+4. 如果浏览器未自动打开，请访问[本机 Original 应用](http://127.0.0.1:8764/)。用 `Stop.cmd` 停止实例。
 
-安装会核验锁定的运行时、安装固定版本的依赖并构建前端。没有已验证缓存时，首次安装需访问官方软件包来源。[Windows 安装、配置与故障排查](docs-site/src/content/docs/start/installation.md)
-
-## 快速开始
-
-从源码安装后，在原版源码目录运行以下命令。
-
-~~~powershell
-./scripts/start-windows.ps1 -DataDir ./data-original -Port 8764
-~~~
-
-用 Edge 打开 [http://127.0.0.1:8764/](http://127.0.0.1:8764/)，并保持 PowerShell 运行。首次启动会应用迁移，并在指定数据目录创建 `workbench.sqlite3`。跟做[首个售前项目教程](#教程)，使用合成数据创建项目。
+[安装与故障排查](docs-site/src/content/docs/start/installation.md) · [Windows 分发验证](docs/release/WINDOWS-DISTRIBUTION-TRUST.zh-CN.md)
 
 ## 备份与恢复
 
-请将 SQLite 备份和 SHA-256 旁车文件一并保留。恢复时使用新目录，核对关键记录后再采用恢复副本。R8 跨版本测试验证了用合成数据将原版备份迁移到 08J。08J 到原版的恢复不受支持。两版并行时，应分别指定数据目录、备份位置和端口。[恢复指南](docs-site/src/content/docs/guides/recovery.md)
+运行 `Backup.cmd`，将 SQLite 快照与其 `.sha256` 校验文件一起保留。恢复到新的数据目录，确认项目记录和附件后再使用。RC.3 的合成数据恢复核验覆盖 Original 模式 15 → 08J 模式 16。从 08J 模式 16 恢复到 Original 模式 15 不受支持。
 
-## 项目文档
+[恢复指南](docs-site/src/content/docs/guides/recovery.md) · [更新与回退](docs/operations/UPDATE-AND-ROLLBACK-POLICY.zh-CN.md)
 
-通过 GitHub Pages 浏览[简体中文版](https://kurikiwoods-coder.github.io/RetailForge-Studio/)与[英文版](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/)，也可[阅读文档源文件](docs-site/src/content/docs/)或[在本地构建站点](docs-site/README.zh-CN.md)。共享改动的移植流程见[双版本维护政策](docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。
+## 架构与开发
 
-## 教程
+**React 和 TypeScript 浏览器界面 → 本机 FastAPI → Python 领域服务 → SQLite。** Vite 构建的前端与 API 使用同一本机来源。手动流程使用本地存储。候选项生成功能可选用单独配置的本机 Ollama 服务。
 
-- [首个零售售前项目](docs-site/src/content/docs/tutorial/first-workflow.md) · [业务成熟度评估](docs-site/src/content/docs/tutorial/maturity-assessment.md)
-- [需求与追溯](docs-site/src/content/docs/tutorial/requirements.md) · [适配差距评估](docs-site/src/content/docs/tutorial/fit-gap.md)
-- [财务评估](docs-site/src/content/docs/tutorial/financial-evaluation.md) · [解决方案建议书](docs-site/src/content/docs/tutorial/solution-proposal.md)
-- [报告导出](docs-site/src/content/docs/tutorial/report-export.md) · [备份与恢复](docs-site/src/content/docs/tutorial/backup-recovery.md)
+~~~powershell
+git clone --branch main https://github.com/kurikiwoods-coder/RetailForge-Studio.git
+cd RetailForge-Studio
+./scripts/setup-windows.ps1
+./scripts/start-windows.ps1 -DataDir ./data-original -Port 8764
+~~~
 
-## API 与数据库参考
+请使用支持 SHA3-256 的 PowerShell 7.5+。[开发指南](DEVELOPMENT.zh-CN.md)列出后端、TypeScript、生产构建、浏览器及文档测试命令。
 
-[FastAPI 操作与数据结构](docs-site/src/content/docs/reference/api.md) · [SQLite 数据结构、关系与迁移](docs-site/src/content/docs/reference/database.md) · [配置、CLI 与导出格式](docs-site/src/content/docs/reference/operations.md)
+[架构与图示](docs-site/src/content/docs/architecture/system.md) · [API 参考](docs-site/src/content/docs/reference/api.md) · [SQLite 参考](docs-site/src/content/docs/reference/database.md)
 
-## 安全与已知限制
+## 预览限制
 
-预览支持在 Windows 11 x64 上使用可信输入，供单用户在本机回环地址运行。请勿用于生产环境或将 API 暴露到公共互联网。部分主动安全场景尚未测试。请妥善保管数据库与备份，查阅运行时风险披露，并在依赖备份前验证能否恢复。[安全政策与 Windows 运行时风险说明](SECURITY.zh-CN.md) · [公开预览范围](docs-site/src/content/docs/project/preview.md)
+仅使用可信输入，并保持 API 绑定到本机回环地址。RC.3 是用于本地评估的未签名预览，生产部署不在支持范围内。复合主动文档测试（G3）仍为 `NOT_RUN`。在独立干净 Windows 11 x64 上以标准用户身份安装并从资源管理器启动（G8/G9），以及完整回归（G12），均仍为 `BLOCKED`。
 
-## 路线图
+[安全及运行时披露](SECURITY.zh-CN.md) · [数据处理](docs/security/DATA-PRIVACY-AND-HANDLING.zh-CN.md) · [Windows 兼容性](docs/operations/WINDOWS-COMPATIBILITY-MATRIX.zh-CN.md)
 
-项目持续跟踪文档发布、本地安装和恢复、运行时维护与可复现问题。维护者评审优先级后再安排工作。[路线图](ROADMAP.zh-CN.md) · [更新日志](CHANGELOG.zh-CN.md)
+## 贡献与支持
 
-## 开发与测试
+[贡献指南](CONTRIBUTING.zh-CN.md) · [问题反馈](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues) · [支持](SUPPORT.zh-CN.md) · [路线图](ROADMAP.zh-CN.md) · [双版本维护](docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)
 
-从目标应用版本的源码分支开始开发。现有检查覆盖 Python 后端测试、TypeScript、前端生产构建以及使用合成输入的浏览器工作流。文档站检查双语路由、链接、搜索和渲染后的无障碍表现。[开发环境与测试命令](DEVELOPMENT.zh-CN.md) · [浏览器工作流检查](tests/browser/README.zh-CN.md)
-
-## 参与贡献
-
-请使用目的明确的分支及合成输入。提交 PR 时提供可复现的验证证据，并更新受影响的中英文文档。[贡献指南](CONTRIBUTING.zh-CN.md) · [开发指南](DEVELOPMENT.zh-CN.md) · [使用支持](SUPPORT.zh-CN.md) · [文档维护技能](.agents/skills/oss-project-docs/SKILL.md)
-
-## 许可证
-
-工作台的项目自有代码采用 [MIT 许可证](LICENSE)，版权为 2026 kurikiwoods-coder。第三方组件和改编材料遵循各自适用的条款。[第三方声明](THIRD-PARTY-NOTICES.zh-CN.md) · [溯源例外](THIRD-PARTY-PROVENANCE-EXCEPTIONS.zh-CN.md)
-
-## 致谢
-
-文档使用 Astro Starlight 与 Mermaid，并遵循 Diátaxis 方法。项目展示参考了 agent-docs、doc-superpowers 的工作流及 Best-README-Template 的结构思路。社区政策改编自 Contributor Covenant 2.1。[文档溯源](docs-site/upstream-skills-provenance.zh-CN.md) · [开源归属说明](OPEN-SOURCE-ATTRIBUTION.zh-CN.md)
+项目自有代码采用 [MIT 许可证](LICENSE)。第三方组件保留其各自适用的条款。[第三方声明](THIRD-PARTY-NOTICES.zh-CN.md) · [来源例外](THIRD-PARTY-PROVENANCE-EXCEPTIONS.zh-CN.md) · [文档来源记录](docs-site/upstream-skills-provenance.zh-CN.md)
