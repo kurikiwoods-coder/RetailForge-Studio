@@ -1,15 +1,23 @@
 [简体中文](README.zh-CN.md) | English
 
-# Retail Solution Workbench
+# RetailForge Studio · 08J Bilingual Edition
 
 An open-source workbench for retail ERP presales and solution design. Connect store discovery evidence to requirements, Fit-Gap decisions, financial scenarios and reviewed deliverables.
 
-[![Windows CI on main](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
-[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
+[![Windows CI on 08j](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=08j)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
+[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
 **Public Preview.** For one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
 
 [Install](#installation) · [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
+
+## Editions and downloads
+
+[Original source](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [08J Bilingual source](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j) · [Windows Launcher RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) · [All releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases) · [Issue tracker](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues)
+
+The Original source branch tracks the original application. The 08J Bilingual source branch adds English and Simplified Chinese language switching and localized workflows. Download the Windows launchers from the RC.3 prerelease, which lists both ZIPs, their exact source commits, SHA-256 values and acceptance evidence.
+
+RC.3 is a Public Preview. The G3 compound document security case and the independent clean Windows 11 standard-user installation checks G8 and G9 remain open. Use separate install folders, data folders and ports when running both editions.
 
 ## Application screenshots
 
@@ -19,7 +27,7 @@ A saved stock reconciliation revision from a real Microsoft Edge session with sy
 
 ## Introduction
 
-Retail Solution Workbench supports retail ERP presales and solution design on one workstation. It gives consultants, solution architects and evaluators a local workspace for store walkthroughs, stakeholder interviews and pilot planning.
+RetailForge Studio supports retail ERP presales and solution design on one workstation. It gives consultants, solution architects and evaluators a local workspace for store walkthroughs, stakeholder interviews and pilot planning.
 
 ## Purpose
 
@@ -57,7 +65,9 @@ Create **Northstar Market** and a **Store receiving pilot** project. Record a fi
 
 ## Installation
 
-Use Windows 11 x64 and PowerShell 7.5 or later with SHA3-256 support. Clone or download the source to a short, writable path. From that directory run:
+On Windows 11 x64, download and keep the 08J Bilingual ZIP from [Windows Launcher RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3). Extract it to a short, writable local path and read the package's `README-FIRST.txt` for prerequisites, updates, backup and recovery. In the extracted folder, double-click `Install.cmd` and then `Start.cmd`. 08J opens at [http://127.0.0.1:8765/](http://127.0.0.1:8765/). First installation needs internet access and PowerShell 7.5 or later.
+
+For development from source, clone or download the branch you want into a short, writable directory. Use PowerShell 7.5 or later with SHA3-256 support and run from the source directory.
 
 ~~~powershell
 ./scripts/setup-windows.ps1
@@ -70,14 +80,14 @@ Setup verifies the pinned runtimes, installs locked dependencies and builds the 
 After installation, start the application from the source directory.
 
 ~~~powershell
-./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
+./scripts/start-windows.ps1 -DataDir ./data-08j -Port 8765
 ~~~
 
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
 
 ## Documentation
 
-The documentation is live on GitHub Pages in [English](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/). You can also [read the source pages](docs-site/src/content/docs/) or [build the site locally](docs-site/README.md).
+Read the published documentation in [English](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/RetailForge-Studio/). You can also [read the source pages](docs-site/src/content/docs/), [build the site locally](docs-site/README.md) or consult the [dual-edition maintenance policy](docs/architecture/DUAL-EDITION-MAINTENANCE.md).
 
 ## Tutorials
 

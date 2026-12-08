@@ -13,6 +13,8 @@ const owner = 'kurikiwoods-coder';
 const base = '/' + project;
 const origin = 'https://' + owner + '.github.io';
 const repoUrl = 'https://github.com/' + owner + '/' + project;
+const currentRepoUrl = 'https://github.com/' + owner + '/RetailForge-Studio';
+const publishedHomePaths = new Set(['/RetailForge-Studio/', '/RetailForge-Studio/en/']);
 const external = new Set();
 const failures = [];
 const pages = new Map();
@@ -91,15 +93,17 @@ async function checkLink(href, current, markdownFile = '') {
     return;
   }
   const url = new URL(href, origin + base + current);
-  const isRepository = url.origin + url.pathname === repoUrl || url.href.startsWith(repoUrl + '/');
-  if (isRepository) {
-    const objectPath = url.href.slice(repoUrl.length).match(/^\/(?:blob|tree)\/main\/([^#?]+)/)?.[1];
+  const matchedRepo = [repoUrl, currentRepoUrl].find((root) =>
+    url.origin + url.pathname === root || url.href.startsWith(root + '/'));
+  if (matchedRepo) {
+    const objectPath = url.href.slice(matchedRepo.length).match(/^\/(?:blob|tree)\/(?:main|08j)\/([^#?]+)/)?.[1];
     if (objectPath && !await stat(localFile(repository, objectPath)).catch(() => null)) {
       failures.push('Missing repository link: ' + href);
     }
     return;
   }
-  if (url.origin !== origin) {
+  const publishedHome = markdownFile && url.origin === origin && publishedHomePaths.has(url.pathname);
+  if (url.origin !== origin || publishedHome) {
     if (!['localhost', '127.0.0.1'].includes(url.hostname)) {
       url.hash = '';
       external.add(url.href);
@@ -190,6 +194,7 @@ const repositoryPairs = [
   'LICENSE-COMPATIBILITY-REPORT', 'OPEN-SOURCE-ATTRIBUTION', 'THIRD-PARTY-NOTICES',
   'THIRD-PARTY-PROVENANCE-EXCEPTIONS',
   'docs/ARCHITECTURE', 'docs/INSTALLATION', 'docs/REPRODUCIBILITY', 'docs/SCREENSHOT-INVENTORY',
+  'docs/architecture/DUAL-EDITION-MAINTENANCE',
   'docs/USER-GUIDE', 'docs/security/public-preview-limitations',
   'docs-site/upstream-skills-provenance', 'tests/browser/README',
   '.agents/skills/oss-project-docs/references/maintenance-and-release',

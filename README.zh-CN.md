@@ -1,15 +1,23 @@
 简体中文 | [English](README.md)
 
-# Retail Solution Workbench · 零售数字化售前咨询工作台
+# RetailForge Studio · 08J 双语版
 
 面向零售 ERP 售前与方案设计的开源工作台。将门店调研证据关联到需求、适配差距决策、财务情景和经评审的交付物。
 
-[![main 分支的 Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
-[![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
+[![08j 分支的 Windows CI](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=08j)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
+[![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
 **公开预览。** 支持 Windows 11 x64 上的单用户本地运行。请使用可信输入文件，并让应用保持在本机回环地址。
 
 [安装](#安装) · [快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
+
+## 版本与下载
+
+[原版源码](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [08J 双语版源码](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j) · [Windows 启动器 RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) · [历史发布](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases) · [问题反馈](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues)
+
+原版源码分支维护原有应用。08J 双语版源码分支提供简体中文与英文切换及本地化操作流程。Windows 启动器请从 RC.3 预发布页下载，该页面列出两版 ZIP、对应的源码提交、SHA-256 校验值和验收证据。
+
+RC.3 是公开预览。G3 复合文档安全用例及 G8、G9 独立干净 Windows 11 标准用户安装检查仍待完成。两版同时使用时，请分别使用独立的安装目录、数据目录和端口。
 
 ## 应用截图
 
@@ -19,7 +27,7 @@
 
 ## 项目简介
 
-Retail Solution Workbench 支持在同一台工作站上进行零售 ERP 售前与方案设计。顾问、解决方案架构师与评估人员可以在本地整理巡店记录、干系人访谈和试点计划。
+RetailForge Studio 支持在同一台工作站上进行零售 ERP 售前与方案设计。顾问、解决方案架构师与评估人员可以在本地整理巡店记录、干系人访谈和试点计划。
 
 ## 项目用途
 
@@ -57,7 +65,9 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 
 ## 安装
 
-使用 Windows 11 x64 和支持 SHA3-256 的 PowerShell 7.5 或更高版本。将源码克隆或下载到路径较短且可写的目录，然后在该目录运行：
+在 Windows 11 x64 上从 [Windows 启动器 RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) 下载并保留 08J 双语版 ZIP。解压到路径较短的本地可写目录，查看包内的 `README-FIRST.txt`，了解安装条件、更新、备份与恢复步骤。在解压目录中依次双击 `Install.cmd` 和 `Start.cmd`。08J 打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)。首次安装需要联网及 PowerShell 7.5 或更新版本。
+
+从源码开发时，将所需分支克隆或下载到路径较短且可写的目录。使用支持 SHA3-256 的 PowerShell 7.5 或更新版本，在源码目录执行下列命令。
 
 ~~~powershell
 ./scripts/setup-windows.ps1
@@ -70,14 +80,14 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 安装完成后，在源码目录启动应用。
 
 ~~~powershell
-./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
+./scripts/start-windows.ps1 -DataDir ./data-08j -Port 8765
 ~~~
 
 用 Edge 打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)，并保持 PowerShell 运行。首次启动会应用迁移，并在指定数据目录创建 `workbench.sqlite3`。跟做[首个售前项目教程](#教程)，使用合成数据创建项目。
 
 ## 项目文档
 
-文档站已发布到 GitHub Pages，提供[简体中文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/)和[英文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/)。也可[阅读文档源文件](docs-site/src/content/docs/)或[在本地构建站点](docs-site/README.zh-CN.md)。
+可阅读已发布的[简体中文文档](https://kurikiwoods-coder.github.io/RetailForge-Studio/)和[英文文档](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/)，也可[阅读文档源文件](docs-site/src/content/docs/)、[在本地构建站点](docs-site/README.zh-CN.md)或查阅[双版本维护政策](docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。
 
 ## 教程
 

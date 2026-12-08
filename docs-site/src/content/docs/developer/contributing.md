@@ -48,6 +48,8 @@ $pnpm = Join-Path $runtime "pnpm-$($lock.pnpm.version)/package/pnpm.exe"
 
 Windows 应用 CI 安装锁定的运行时和依赖，执行后端功能、浏览器、前端类型与构建，并验证两套合成数据。文档工作流独立运行文档检查。具体命令见仓库脚本。
 
+推送到 `08j` 或提交以该分支为目标的拉取请求时，会触发 Windows 应用 CI。运行日志会报告选中的后端测试数量，并将待单独验证的 G3 复合主动文档用例标为 `NOT_RUN`。将共享改动同步到另一分支前，请阅读[双版本维护政策](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/08j/docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。
+
 ## 随变更更新证据和文档
 
 涉及公开行为、工作流、API、数据库、配置、安装或安全时，按项目文档技能进行影响评估。更新受影响的中英文页面、示意图和证据链接，重新生成相关引用并检查构建产物。提交说明包含验证步骤、迁移或兼容性影响，以及仍待验证的声明。
