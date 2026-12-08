@@ -26,7 +26,7 @@ RetailForge Studio 是面向零售 ERP 售前与方案工程的开源本地工�
 
 [R8 历史下载](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/r8-public-preview-2026-12-06)继续提供原先的归档和 SHA-256。
 
-[下载中心](docs-site/src/content/docs/start/downloads.md) · [版本对照](docs-site/src/content/docs/project/versions.md) · [Windows 安装](docs-site/src/content/docs/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases)
+[下载中心](docs-site/src/content/docs/start/downloads.md) · [版本对照](docs-site/src/content/docs/project/versions.md) · [Windows 安装](docs-site/src/content/docs/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases) · [问题反馈](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues)
 
 [快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
 
