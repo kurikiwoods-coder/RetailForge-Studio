@@ -7,7 +7,7 @@ An open-source workbench for retail ERP presales and solution design. Connect st
 [![Windows CI on 08j](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=08j)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
 [![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
-**Public Preview.** For one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
+**Development Preview — Personal Project.** The source is public. Original and the 08J Bilingual Edition are maintained separately. This preview runs on Windows 11 x64 for one local user. Use trusted inputs and keep the application on loopback.
 
 [Install](#installation) · [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
 
@@ -17,7 +17,7 @@ An open-source workbench for retail ERP presales and solution design. Connect st
 
 The Original source branch tracks the original application. The 08J Bilingual source branch adds English and Simplified Chinese language switching and localized workflows. Download the Windows launchers from the RC.3 prerelease, which lists both ZIPs, their exact source commits, SHA-256 values and acceptance evidence.
 
-RC.3 is a Public Preview. The G3 compound document security case and the independent clean Windows 11 standard-user installation checks G8 and G9 remain open. Use separate install folders, data folders and ports when running both editions.
+Automated application, packaging and documentation CI has run. RC.3 passed CMD installation and startup checks on a Windows development host. Independent clean Windows 11 standard-user and Explorer double-click installation acceptance (G8 and G9), the G3 compound document security case and the complete G12 stable-release regression remain open. The project is still a development preview. Stable V1.0 remains pending. Use separate install folders, data folders and ports when running both editions.
 
 ## Application screenshots
 
@@ -65,7 +65,7 @@ Create **Northstar Market** and a **Store receiving pilot** project. Record a fi
 
 ## Installation
 
-On Windows 11 x64, download and keep the 08J Bilingual ZIP from [Windows Launcher RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3). Extract it to a short, writable local path and read the package's `README-FIRST.txt` for prerequisites, updates, backup and recovery. In the extracted folder, double-click `Install.cmd` and then `Start.cmd`. 08J opens at [http://127.0.0.1:8765/](http://127.0.0.1:8765/). First installation needs internet access and PowerShell 7.5 or later.
+On Windows 11 x64, download and keep the 08J Bilingual ZIP from [Windows Launcher RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3). Verify its SHA-256 against the release checksums and extract it to a new, writable directory with a short path. Read the package's `README-FIRST.txt` for prerequisites, updates, backup and recovery. Open Command Prompt in the extracted folder, run `Install.cmd`, wait for confirmation, then run `Start.cmd`. 08J opens at [http://127.0.0.1:8765/](http://127.0.0.1:8765/). First installation needs internet access and PowerShell 7.5 or later.
 
 For development from source, clone or download the branch you want into a short, writable directory. Use PowerShell 7.5 or later with SHA3-256 support and run from the source directory.
 

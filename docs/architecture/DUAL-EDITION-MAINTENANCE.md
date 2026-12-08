@@ -2,7 +2,7 @@
 
 # Dual-edition maintenance
 
-The branch policy assigns Original to `main` and the 08J Bilingual Edition to `08j`. Target the appropriate branch with a pull request. Keep both edition histories and protect their long-lived refs against force pushes and deletion. Apply the stable release gates before merging launcher candidates.
+The branch policy assigns Original to `main` and the 08J Bilingual Edition to `08j`. Target the appropriate branch with a pull request. Keep both edition histories and protect their long-lived refs against force pushes and deletion. Source merges require reviewed changes, valid history, a basic build, applicable passing CI, correct edition separation, accurate documentation and clearance of known critical security findings and exposed secrets. Apply G3, G8, G9, G12 and all other stable-release gates before declaring Stable V1.0.
 
 The [Windows Launcher RC.3 prerelease](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) records the package source commits separately from the moving edition branches. The G3 compound document security case and independent clean Windows 11 standard-user installation checks G8 and G9 remain open.
 
