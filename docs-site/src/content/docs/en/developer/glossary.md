@@ -26,4 +26,4 @@ description: Use consistent terminology in the guides, technical references, and
 
 Preserve API paths, CLI commands, environment variables, SQLite tables and columns, JSON keys, file extensions and access-related enums. Use **revision** for the state of one entity over time and **version** for a report, proposal, rubric or artifact when the application uses that term. Match button labels to the selected UI locale, keeping the English text where the running UI still shows it. See the [project preview](../../project/preview/) for support and security boundaries.
 
-[Application translation dictionary](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/web/src/i18n.ts)
+[Application translation dictionary](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/web/src/i18n.ts)

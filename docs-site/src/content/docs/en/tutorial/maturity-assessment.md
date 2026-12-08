@@ -18,4 +18,4 @@ Create a fresh synthetic project in the [Windows app](../../start/installation/)
 
 Consult the [methods reference](../../explanation/methods/) before comparing assessments with different rubric versions or coverage. To continue with the saved assessment, follow [export a reviewed report](../report-export/).
 
-Verification: [discovery and maturity browser tests](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m03.mjs) · [assessment implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/maturity.py).
+Verification: [discovery and maturity browser tests](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m03.mjs) · [assessment implementation](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/maturity.py).

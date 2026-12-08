@@ -9,7 +9,7 @@ import { launchBrowser } from './browser.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
-const base = '/Retail-Solution-Workbench';
+const base = '/RetailForge-Studio';
 const capture = process.env.DOCS_EVIDENCE_DIR;
 const mime = new Map(Object.entries({
   '.html': 'text/html; charset=utf-8',
@@ -104,9 +104,9 @@ try {
   browser = await launchBrowser();
   for (const configuration of [
     { name: 'desktop-light', width: 1440, height: 1000, colorScheme: 'light', paths: plan.pages.map(({ id }) => pathFor(id)) },
-    { name: 'desktop-dark', width: 1440, height: 1000, colorScheme: 'dark', paths: bilingual(['/', '/architecture/system/', '/reference/database/']) },
-    { name: 'mobile-light', width: 390, height: 844, colorScheme: 'light', paths: bilingual(['/', '/start/installation/', '/reference/database/', '/architecture/system/', '/tutorial/requirements/', '/tutorial/financial-evaluation/', '/tutorial/backup-recovery/']) },
-    { name: 'mobile-dark', width: 390, height: 844, colorScheme: 'dark', paths: bilingual(['/', '/tutorial/first-workflow/', '/architecture/system/', '/reference/database/']) },
+    { name: 'desktop-dark', width: 1440, height: 1000, colorScheme: 'dark', paths: bilingual(['/', '/start/downloads/', '/architecture/system/', '/reference/database/']) },
+    { name: 'mobile-light', width: 390, height: 844, colorScheme: 'light', paths: bilingual(['/', '/start/downloads/', '/start/installation/', '/reference/database/', '/architecture/system/', '/tutorial/requirements/', '/tutorial/financial-evaluation/', '/tutorial/backup-recovery/']) },
+    { name: 'mobile-dark', width: 390, height: 844, colorScheme: 'dark', paths: bilingual(['/', '/start/downloads/', '/tutorial/first-workflow/', '/architecture/system/', '/reference/database/']) },
   ]) {
     const { name, width, height, colorScheme, paths } = configuration;
     const context = await browser.newContext({ viewport: { width, height }, colorScheme, serviceWorkers: 'block' });
@@ -123,6 +123,28 @@ try {
       });
       for (const path of paths) await inspect(page, path, name + path, colorScheme);
       if (name === 'desktop-light' || name === 'mobile-light') {
+        for (const prefix of ['', '/en']) {
+          const start = prefix + '/start/';
+          const downloads = start + 'downloads/';
+          const versions = prefix + '/project/versions/';
+          await open(page, prefix + '/');
+          await page.locator('.hero a').filter({ hasText: prefix ? 'Choose a Windows edition' : '选择 Windows 版本' }).click();
+          await page.waitForURL(site + downloads);
+          const packageGuide = page.locator('.sl-markdown-content');
+          const archiveTable = packageGuide.locator('table');
+          for (const archive of ['RetailForge-Studio-Original-Windows-x64-V1.0.zip', 'RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip']) {
+            await archiveTable.getByText(archive, { exact: true }).waitFor();
+            await packageGuide.locator(`a[href="https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/${archive}"]`).waitFor();
+          }
+          await packageGuide.locator('a[href$="/project/versions/"]').first().click();
+          await page.waitForURL(site + versions);
+          await page.locator('.sl-markdown-content a[href$="/start/downloads/"]').click();
+          await page.waitForURL(site + downloads);
+          await packageGuide.locator('a[href$="/installation/#windows-launcher-v10-rc3"]').click();
+          await page.waitForURL(site + start + 'installation/#windows-launcher-v10-rc3');
+          await page.locator('h2#windows-launcher-v10-rc3').waitFor();
+          results.push({ key: name + prefix + '/download-journey', status: 'PASS' });
+        }
         for (const [home, query, target] of [
           ['/', '数据库', '/reference/database/'],
           ['/', '成熟度评估', '/tutorial/maturity-assessment/'],

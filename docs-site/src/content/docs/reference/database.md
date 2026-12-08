@@ -4,7 +4,7 @@ description: 迁移后的 SQLite 数据字典、声明关系及恢复机制。
 ---
 
 工作台使用私有 SQLite 文件 `workbench.sqlite3`。迁移后模式版本为 15，SQLite 应用 ID 为 `0x52535742`。
-[生成的模式目录](/Retail-Solution-Workbench/reference-files/sqlite-schema.json)列出字段类型、允许空值、默认值、主键顺序、外键字段与操作、索引元数据和模式对象的源 SQL。目录由实际迁移器在空白临时库运行后生成。
+[生成的模式目录](/RetailForge-Studio/reference-files/sqlite-schema.json)列出字段类型、允许空值、默认值、主键顺序、外键字段与操作、索引元数据和模式对象的源 SQL。目录由实际迁移器在空白临时库运行后生成。
 
 ## 数据字典
 
@@ -55,11 +55,11 @@ description: 迁移后的 SQLite 数据字典、声明关系及恢复机制。
 
 ## 实体关系图
 
-[打开完整 ERD](/Retail-Solution-Workbench/diagrams/zh/database-erd.svg)。
+[打开完整 ERD](/RetailForge-Studio/diagrams/zh/database-erd.svg)。
 
 <span class="themed-diagram">
-  <a href="/Retail-Solution-Workbench/diagrams/zh/database-erd.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/database-erd.svg" alt="SQLite 实体关系图，显示表、按序主键和外键引用" loading="lazy"></a>
-  <a href="/Retail-Solution-Workbench/diagrams/zh/database-erd-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/database-erd-dark.svg" alt="SQLite 实体关系图，显示表、按序主键和外键引用" loading="lazy"></a>
+  <a href="/RetailForge-Studio/diagrams/zh/database-erd.svg"><img src="/RetailForge-Studio/diagrams/zh/database-erd.svg" alt="SQLite 实体关系图，显示表、按序主键和外键引用" loading="lazy"></a>
+  <a href="/RetailForge-Studio/diagrams/zh/database-erd-dark.svg"><img src="/RetailForge-Studio/diagrams/zh/database-erd-dark.svg" alt="SQLite 实体关系图，显示表、按序主键和外键引用" loading="lazy"></a>
 </span>
 
 连线来自 SQLite 声明的外键。复合外键标签按子列顺序显示。乌鸦脚区分无条件唯一与可重复的子引用。模式目录也记录有条件的唯一性。子外键列允许为空时，父记录可选。虚线代表子表主键以外的引用。外键操作和 DDL 见模式目录。图中省略视图和 FTS 影子表。
@@ -71,30 +71,30 @@ description: 迁移后的 SQLite 数据字典、声明关系及恢复机制。
 - 搜索使用基于 `unicode61` 的 FTS5 虚拟表 `knowledge_fts`。应用按文段行 ID 写入 FTS 并以该 ID 检索连接。此关联由应用代码维护。
 - 报告与方案文件表存储格式、内容与 SHA-256。提案快照为有效 JSON，钉住所选输入修订。历史输出保留原字节及其摘要。
 - 锁定的实际版本和约束以生成目录为准。
-[需求修订迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0008_revision_heads.sql) · [提案迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
+[需求修订迁移](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0008_revision_heads.sql) · [提案迁移](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0015_solution_proposals.sql)
 
 ## 迁移历史
 
 迁移器要求编号连续，每项结束时设置 `user_version`，并核对应用标识与外键。迁移 0008 重建四张头表，期间短暂切换外键执行并在完成前检查外键一致性。后续连接正常启用外键。生成器在空白迁移库核验版本、完整性、外键和关系元数据。
-[迁移实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/database.py)
+[迁移实现](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/database.py)
 
-- [`0001_projects.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0001_projects.sql)
-- [`0002_project_revision.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0002_project_revision.sql)
-- [`0003_customer_and_project_scope.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0003_customer_and_project_scope.sql)
-- [`0004_discovery_and_maturity.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0004_discovery_and_maturity.sql)
-- [`0005_requirements_and_fit_gap.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0005_requirements_and_fit_gap.sql)
-- [`0006_value_scenarios.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0006_value_scenarios.sql)
-- [`0007_reports.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0007_reports.sql)
-- [`0008_revision_heads.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0008_revision_heads.sql)
-- [`0009_fit_gap_review_sequence.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0009_fit_gap_review_sequence.sql)
-- [`0010_traceability.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0010_traceability.sql)
-- [`0011_trace_exports.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0011_trace_exports.sql)
-- [`0012_knowledge.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql)
-- [`0013_knowledge_candidates.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0013_knowledge_candidates.sql)
-- [`0014_processes.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0014_processes.sql)
-- [`0015_solution_proposals.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
+- [`0001_projects.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0001_projects.sql)
+- [`0002_project_revision.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0002_project_revision.sql)
+- [`0003_customer_and_project_scope.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0003_customer_and_project_scope.sql)
+- [`0004_discovery_and_maturity.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0004_discovery_and_maturity.sql)
+- [`0005_requirements_and_fit_gap.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0005_requirements_and_fit_gap.sql)
+- [`0006_value_scenarios.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0006_value_scenarios.sql)
+- [`0007_reports.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0007_reports.sql)
+- [`0008_revision_heads.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0008_revision_heads.sql)
+- [`0009_fit_gap_review_sequence.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0009_fit_gap_review_sequence.sql)
+- [`0010_traceability.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0010_traceability.sql)
+- [`0011_trace_exports.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0011_trace_exports.sql)
+- [`0012_knowledge.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0012_knowledge.sql)
+- [`0013_knowledge_candidates.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0013_knowledge_candidates.sql)
+- [`0014_processes.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0014_processes.sql)
+- [`0015_solution_proposals.sql`](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0015_solution_proposals.sql)
 
 ## 备份与恢复
 
 CLI 使用 SQLite 在线快照，检查快照后写入备份和 SHA-256 旁车。恢复需要新数据目录。命令验证旁车及摘要，检查库、应用待执行的迁移，再次核验后写出恢复文件。由调用方决定何时切换应用的数据目录。
-[备份与恢复实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py)
+[备份与恢复实现](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/backup.py)

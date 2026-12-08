@@ -26,4 +26,4 @@ description: 创建有证据支持的需求，关联其版本，并在发生变�
 
 这次练习的需求评审采用针对具体需求版本与能力的适配差距决定。你可以追查受修改影响的证据与决定。相关操作见[工作台操作指南](../../guides/workbench/)，覆盖率如何受评审状态影响见[业务方法](../../explanation/methods/)。
 
-验证见[适配差距浏览器流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m04.mjs) · [需求追溯浏览器流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs)。
+验证见[适配差距浏览器流程](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m04.mjs) · [需求追溯浏览器流程](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m06.mjs)。

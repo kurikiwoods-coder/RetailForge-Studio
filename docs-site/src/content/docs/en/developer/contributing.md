@@ -3,7 +3,7 @@ title: Develop and contribute
 description: Set up the engineering environment, understand the repository and test changes with disposable data.
 ---
 
-Start with the repository's [contribution process](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.md) and [development commands](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/DEVELOPMENT.md). Read the [code of conduct](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CODE_OF_CONDUCT.md) before contributing.
+Start with the repository's [contribution process](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/CONTRIBUTING.md) and [development commands](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/DEVELOPMENT.md). Read the [code of conduct](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/CODE_OF_CONDUCT.md) before contributing.
 
 ## Development environment
 
@@ -48,10 +48,12 @@ Install the browser test dependencies from their separate npm lockfile and use t
 
 The Windows application CI installs pinned runtimes and dependencies, runs backend functional and browser suites, builds and typechecks the frontend, and validates both synthetic fixtures. The docs workflow runs the documentation checks independently. See the repository scripts for exact commands.
 
-Windows application CI runs on pushes to `feature/windows-launcher-original` and on pull requests targeting `main`. The separate launcher workflow builds and verifies the ZIP for the exact candidate commit on a hosted Windows runner. On a clean Windows 11 x64 client, run the launcher smoke test and verify double-click installation and startup in Explorer.
+Windows application CI runs on pushes to `main` or `feature/windows-launcher-original` and on pull requests targeting `main`. The separate launcher workflow builds and verifies the ZIP for the checked-out commit on a hosted Windows runner. On a clean Windows 11 x64 client, run the launcher smoke test and verify double-click installation and startup in Explorer.
+
+Read the [dual-edition maintenance policy](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/docs/architecture/DUAL-EDITION-MAINTENANCE.md) before synchronizing a shared change to the other branch.
 
 ## Update evidence and documentation with a change
 
 For public behavior, workflow, API, schema, configuration, installation or security changes, use the repository documentation skill and impact assessment. Update the affected pages, diagrams and evidence links. Regenerate affected references, run the docs checks, and review the built pages. In the proposed change include verification steps, any migration or compatibility considerations, and any claimed behavior that still needs verification.
 
-Source and commands: [contributing guide](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.md) · [browser test guide](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/README.md) · [Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/.github/workflows/windows-ci.yml) · [Fixture B runner](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_m08_solutions.py).
+Source and commands: [contributing guide](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/CONTRIBUTING.md) · [browser test guide](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/README.md) · [Windows CI](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/.github/workflows/windows-ci.yml) · [Fixture B runner](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/test_m08_solutions.py).

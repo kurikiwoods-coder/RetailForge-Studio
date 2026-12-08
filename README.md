@@ -1,29 +1,57 @@
 [简体中文](README.zh-CN.md) | English
 
-# Retail Solution Workbench
+[Original Application Source (main)](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [08J Bilingual Application Source](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j)
 
-An open-source workbench for retail ERP presales and solution design. Connect store discovery evidence to requirements, Fit-Gap decisions, financial scenarios and reviewed deliverables.
+![RetailForge modular F](docs/assets/brand/retailforge-icon.svg)
 
-[![Windows CI on main](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
-[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
+# RetailForge Studio
+
+**From Business Complexity to Engineered Solutions.**
+
+An open-source, local-first workspace for retail ERP presales and solution engineering.
 
 **Public Preview.** For one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
 
-[Install](#installation) · [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
+## Downloads
+
+[Windows Launcher V1.0 RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) provides Original and 08J Bilingual ZIPs. RC.3 passed CMD installation and startup checks on a Windows development host. Clean-machine standard-user acceptance, Explorer double-click installation acceptance and the compound active-document test remain open.
+
+- [**Download Original Edition ZIP**](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-Original-Windows-x64-V1.0.zip) · Source `d518c47`.
+- [**Download 08J Bilingual Edition ZIP**](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip) · Source `8fc208c`.
+
+| Windows Launcher RC.3 ZIP | SHA-256 |
+| --- | --- |
+| Original Edition | `d998a2fdb9bff47c9b48c639c1b96cc2616f93491e51d0bbc6e488a0c5f29d1d` |
+| 08J Bilingual Edition | `ebe72df5cdc7b90f5a7711d4c08617dc6f91bc74331cbffbd699024aa917e116` |
+
+[Historical R8 downloads](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/r8-public-preview-2026-12-06) retain their original archives and SHA-256 values.
+
+[Download Center](docs-site/src/content/docs/en/start/downloads.md) · [Version Comparison](docs-site/src/content/docs/en/project/versions.md) · [Windows Installation](docs-site/src/content/docs/en/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases)
+
+[Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
+
+[![Windows CI on main](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
+[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
 ## Application screenshots
 
-[![Saved AS-IS stock reconciliation process in the Workbench with its steps, revision and diagram](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
+[![RetailForge Studio project workspace with synthetic retail records](docs-site/public/product/retailforge/dashboard-en.webp)](docs-site/public/product/retailforge/dashboard-en.webp)
 
-A saved stock reconciliation revision from a real Microsoft Edge session with synthetic data. [Browse nine application screens](docs/SCREENSHOT-INVENTORY.md) · [Open the seven-second store-receiving demo GIF](docs/screenshots/workbench-process-demo.gif)
+RetailForge Studio on Windows 11 in Microsoft Edge with synthetic retail data. [Project creation](docs-site/public/product/retailforge/project-creation.webp) · [Requirements and traceability](docs-site/public/product/retailforge/requirements.webp) · [Fit-Gap review](docs-site/public/product/retailforge/fit-gap.webp) · [Process design](docs-site/public/product/retailforge/process-design.webp) · [Proposal review](docs-site/public/product/retailforge/solution-design.webp) · [Report export](docs-site/public/product/retailforge/report-export.webp) · [Chinese workspace](docs-site/public/product/retailforge/dashboard-zh.webp)
+
+[Browse the R8 screenshot gallery](docs/SCREENSHOT-INVENTORY.md) · [Open the seven-second R8 store-receiving demo GIF](docs/screenshots/workbench-process-demo.gif)
 
 ## Introduction
 
-Retail Solution Workbench supports retail ERP presales and solution design on one workstation. It gives consultants, solution architects and evaluators a local workspace for store walkthroughs, stakeholder interviews and pilot planning.
+RetailForge Studio supports retail ERP presales and solution design on one workstation. Earlier public builds use the name Retail Solution Workbench.
 
 ## Purpose
 
 Retail engagements often leave discovery evidence, requirements, costs and decisions in separate files. The workbench connects those records so reviewers can see which evidence supports an assessment, why a capability was selected and which revisions inform a report or proposal. This personal open-source project is available as a source preview.
+
+## Target users
+
+Retail ERP presales consultants, business analysts and solution architects can use the workbench to organize store walkthroughs, stakeholder interviews and pilot decisions.
 
 ## Key features
 
@@ -55,9 +83,21 @@ Create **Northstar Market** and a **Store receiving pilot** project. Record a fi
 | Documentation | Astro, Starlight and Mermaid |
 | Browser checks | Microsoft Edge and Playwright |
 
+## Edition comparison
+
+| Area | Original Edition | 08J Bilingual Edition |
+| --- | --- | --- |
+| UI language | English default with a Simplified Chinese option | Simplified Chinese default with expanded English and Chinese coverage |
+| Business flow | Discovery, requirements, Fit-Gap, financial scenarios, process design and reviewed exports | The same core workflow with expanded localization for questionnaires, scoring, errors and exports |
+| R8 backup schema | SQLite schema 15 | SQLite schema 16 |
+
+[Compare the two editions and their source references](docs-site/src/content/docs/en/project/versions.md).
+
 ## Installation
 
-Use Windows 11 x64 and PowerShell 7.5 or later with SHA3-256 support. Clone or download the source to a short, writable path. From that directory run:
+On Windows 11 x64, choose an edition in the [Download Center](docs-site/src/content/docs/en/start/downloads.md), verify the ZIP SHA-256, and extract it into a new, writable directory with a short path. Read the included `README-FIRST.txt`. Run `Install.cmd` from Command Prompt, wait for confirmation, then run `Start.cmd`.
+
+For development from a source branch, use PowerShell 7.5 or later with SHA3-256 support. Run setup from the source directory.
 
 ~~~powershell
 ./scripts/setup-windows.ps1
@@ -67,17 +107,21 @@ Setup verifies the pinned runtimes, installs locked dependencies and builds the 
 
 ## Quick start
 
-After installation, start the application from the source directory.
+For development from source, start the Original Edition from its source directory.
 
 ~~~powershell
-./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
+./scripts/start-windows.ps1 -DataDir ./data-original -Port 8764
 ~~~
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
+Open [http://127.0.0.1:8764/](http://127.0.0.1:8764/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
+
+## Backup and recovery
+
+Keep the SQLite backup and its SHA-256 sidecar together. Restore to a fresh directory and verify key records before treating the restore as usable. The R8 cross-edition test migrated an Original backup with synthetic data into 08J. Restoration from 08J to Original is unsupported. For parallel use, assign each edition its own data directory, backup destination and port. [Recovery guide](docs-site/src/content/docs/en/guides/recovery.md)
 
 ## Documentation
 
-The documentation is live on GitHub Pages in [English](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/). You can also [read the source pages](docs-site/src/content/docs/) or [build the site locally](docs-site/README.md).
+Browse the GitHub Pages site in [English](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/RetailForge-Studio/). You can also [read the source pages](docs-site/src/content/docs/) or [build the site locally](docs-site/README.md). See the [dual-edition maintenance policy](docs/architecture/DUAL-EDITION-MAINTENANCE.md) for shared changes.
 
 ## Tutorials
 
@@ -97,6 +141,10 @@ The preview supports single-user loopback operation on Windows 11 x64 with trust
 ## Roadmap
 
 The project tracks documentation publication, local installation and recovery, runtime maintenance and reproducible issues. The maintainer reviews priorities before scheduling work. [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+## Development and testing
+
+Start from the source branch of the intended application edition. The existing verification covers Python backend tests, TypeScript, the production frontend build and browser workflows using synthetic inputs. The site checks bilingual routes, links, search and rendered accessibility. [Development setup and test commands](DEVELOPMENT.md) · [Browser workflow checks](tests/browser/README.md)
 
 ## Contributing
 

@@ -274,7 +274,7 @@ def database_erd(schema, locale="en"):
 
 
 def repository_link(path):
-    return f"https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/{path}"
+    return f"https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/{path}"
 
 
 def sorted_primary_key(table):

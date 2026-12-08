@@ -19,4 +19,4 @@ Start with the two evidence-backed requirements in [trace a requirement from evi
 
 A candidate is an input to review. Approval requires a current, eligible and verified capability with source evidence. Use the [business methods explanation](../../explanation/methods/) when interpreting coverage and blockers.
 
-Verification: [Fit-Gap browser tests](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m04.mjs) · [Fit-Gap implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/fit_gap.py).
+Verification: [Fit-Gap browser tests](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m04.mjs) · [Fit-Gap implementation](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/fit_gap.py).

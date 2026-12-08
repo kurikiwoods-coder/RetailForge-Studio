@@ -18,4 +18,4 @@ Use the project, evidence and current approved capability from the first two sec
 
 From the approved record, use the listed DOCX, HTML or process SVG downloads as needed. Keep the approval version and file SHA-256 with any handoff. If pinned inputs change and a draft becomes stale, regenerate it with the current records before approval.
 
-Verification: [process and proposal browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08.mjs) · [proposal approval browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs).
+Verification: [process and proposal browser flow](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m08.mjs) · [proposal approval browser flow](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m08-approval.mjs).

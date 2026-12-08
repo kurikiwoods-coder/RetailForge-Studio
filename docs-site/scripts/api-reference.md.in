@@ -4,7 +4,7 @@ description: FastAPI routes, request and response schemas, and loopback HTTP beh
 ---
 
 The application registers @@OPERATION_COUNT@@ operations under `/api/v1`. The default address is `http://127.0.0.1:8765`.
-The [OpenAPI 3.1 JSON](/Retail-Solution-Workbench/reference-files/openapi.json) is generated offline from the actual FastAPI application.
+The [OpenAPI 3.1 JSON](/RetailForge-Studio/reference-files/openapi.json) is generated offline from the actual FastAPI application.
 The installed application does not serve an OpenAPI, Swagger UI or ReDoc route.
 
 ## Call the local API
@@ -20,7 +20,7 @@ Requests using POST, PUT, PATCH or DELETE under the API require `Content-Type: a
 Use the project ID in project-scoped routes. When a request schema requires `revision`, use the revision of the record being edited.
 
 The local application has no user accounts, API token or role-based access control. A reviewer name in a report or proposal approval records who the operator names in that workflow.
-See the [server entry point](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/__main__.py) and [request middleware and exception handlers](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/main.py).
+See the [server entry point](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/__main__.py) and [request middleware and exception handlers](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/main.py).
 
 ## Request and response schemas
 
@@ -34,7 +34,7 @@ For a new document, send `title`, `file_name`, and `file_base64` with an optiona
 To revise a document, also send `revision`.
 Use trusted TXT, Markdown or DOCX input with a decoded file size at most 2 MiB.
 The generated OpenAPI overlays these upload schemas, the file media types and global response rules that FastAPI cannot infer directly.
-[Upload handlers](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/knowledge.py) · [Knowledge validation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/knowledge.py) · [Proposal validators](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/solutions.py)
+[Upload handlers](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/knowledge.py) · [Knowledge validation](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/knowledge.py) · [Proposal validators](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/solutions.py)
 
 | File response | Runtime media types |
 | --- | --- |

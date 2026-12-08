@@ -26,4 +26,4 @@ description: 为用户指南、技术参考和图示统一术语。
 
 保留 API 路径、CLI、环境变量、SQLite 表与列、JSON 键、文件扩展名和权限相关枚举。根据上下文用**修订**指同一实体的历史状态，用**版本**指报告、提案、量表或工件提供的版本。界面按钮按当前语言中的实际文字书写，界面仍显示英文时保留英文按钮文本。公开预览边界见[项目说明](../../project/preview/)。
 
-[应用翻译字典](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/web/src/i18n.ts)
+[应用翻译字典](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/web/src/i18n.ts)

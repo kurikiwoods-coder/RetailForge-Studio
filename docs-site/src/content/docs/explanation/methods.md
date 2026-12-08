@@ -34,4 +34,4 @@ description: 了解成熟度覆盖率、适配差距分类、财务公式和修�
 
 稳定实体标识用于识别需求，具体修订引用表示当时评估或导出的状态。证据关联来源修订和定位信息。来源、需求或能力变化后，评审人可沿此链路检查影响。
 
-创建报告或提案时收集被引用的输入。审批用当前输入校验草稿，并记录人工决定，形成新版本。[工作台操作](../../guides/workbench/) · [成熟度源码](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/maturity.py) · [适配差距源码](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/fit_gap.py) · [财务公式](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/scenarios.py) · [评审修订测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_m06_review_lineage.py)
+创建报告或提案时收集被引用的输入。审批用当前输入校验草稿，并记录人工决定，形成新版本。[工作台操作](../../guides/workbench/) · [成熟度源码](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/maturity.py) · [适配差距源码](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/fit_gap.py) · [财务公式](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/scenarios.py) · [评审修订测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/test_m06_review_lineage.py)

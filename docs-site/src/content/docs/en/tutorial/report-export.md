@@ -24,4 +24,4 @@ In the same project, create the **Receiving maturity baseline** and **Receiving 
 
 Report export and solution proposal approval are separate workflows. See [Workbench operations](../../guides/workbench/) for related tasks and preserve the [Public Preview limits](../../project/preview/) when sharing outputs.
 
-Verification: [value and reporting browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [report implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/reports.py).
+Verification: [value and reporting browser flow](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m05.mjs) · [report implementation](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/reports.py).
