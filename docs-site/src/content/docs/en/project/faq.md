@@ -9,11 +9,11 @@ Choose 08J for expanded English and Simplified Chinese questionnaires, scoring g
 
 ## What should I check if installation fails?
 
-Use a short, writable path on Windows 11 x64. Run setup with PowerShell 7.5 or later with SHA3-256 support and keep its first error message. Check the pinned runtime and connectivity instructions before retrying. [Windows installation and troubleshooting](../../start/installation/).
+Use a short, writable path on Windows 11 x64. Keep the first error message and check the ZIP's SHA-256, runtime requirements and connectivity before retrying. RC.3 launcher logs are under `.launcher/logs/`. [Windows installation and troubleshooting](../../start/installation/).
 
 ## Can I run both editions on one computer?
 
-Yes, with separate application directories, explicit data directories, backup destinations and loopback ports. The default data directory may be shared when no override is provided. [See separate startup commands](../../start/downloads/).
+Yes, with separate application directories, explicit data directories, backup destinations and loopback ports. The earlier source ZIPs can share a default data directory when no override is provided. [See how to keep both editions separate](../../start/downloads/#keep-data-and-backups-separate).
 
 ## Can I restore a backup across editions?
 

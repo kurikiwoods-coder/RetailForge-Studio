@@ -1,6 +1,6 @@
 [简体中文](README.zh-CN.md) | English
 
-[Original Application Source (main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [08J Bilingual Application Source](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/feature/08j-bilingual-erp)
+[Original Application Source (main)](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [08J Bilingual Application Source](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j)
 
 ![RetailForge modular F](docs/assets/brand/retailforge-icon.svg)
 
@@ -14,24 +14,24 @@ An open-source, local-first workspace for retail ERP presales and solution engin
 
 ## Downloads
 
-Choose a verified RetailForge Studio Windows source ZIP.
+[Windows Launcher V1.0 RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) provides Original and 08J Bilingual ZIPs. RC.3 passed CMD installation and startup checks on a Windows development host. Clean-machine standard-user acceptance, Explorer double-click installation acceptance and the compound active-document test remain open.
 
-- [**Download Original Edition ZIP**](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/retailforge-public-preview-2026-12-06/RetailForge-Studio-Original-Windows-x64-07297ba.zip) · Source `07297ba`.
-- [**Download 08J Bilingual Edition ZIP**](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/retailforge-public-preview-2026-12-06/RetailForge-Studio-08J-Bilingual-Windows-x64-2b268ec.zip) · Source `2b268ec`.
+- [**Download Original Edition ZIP**](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-Original-Windows-x64-V1.0.zip) · Source `d518c47`.
+- [**Download 08J Bilingual Edition ZIP**](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip) · Source `8fc208c`.
 
-| Public Preview source ZIP | SHA-256 |
+| Windows Launcher RC.3 ZIP | SHA-256 |
 | --- | --- |
-| Original Edition | `7646116f3e39a5b759bea6c4cee19f4f741c5282b2978cb54c9ac1ebf0ae5ec1` |
-| 08J Bilingual Edition | `1b6c10b269fbbeb7f387aef0828912a38fdc6e85ebcddc021c70d7ff355efac6` |
+| Original Edition | `d998a2fdb9bff47c9b48c639c1b96cc2616f93491e51d0bbc6e488a0c5f29d1d` |
+| 08J Bilingual Edition | `ebe72df5cdc7b90f5a7711d4c08617dc6f91bc74331cbffbd699024aa917e116` |
 
-[Historical R8 downloads](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/tag/r8-public-preview-2026-12-06) retain their original archives and SHA-256 values.
+[Historical R8 downloads](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/r8-public-preview-2026-12-06) retain their original archives and SHA-256 values.
 
-[Download Center](docs-site/src/content/docs/en/start/downloads.md) · [Version Comparison](docs-site/src/content/docs/en/project/versions.md) · [Windows Installation](docs-site/src/content/docs/en/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases)
+[Download Center](docs-site/src/content/docs/en/start/downloads.md) · [Version Comparison](docs-site/src/content/docs/en/project/versions.md) · [Windows Installation](docs-site/src/content/docs/en/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases)
 
 [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
 
-[![Windows CI on main](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
-[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
+[![Windows CI on main](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
+[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
 ## Application screenshots
 
@@ -95,7 +95,9 @@ Create **Northstar Market** and a **Store receiving pilot** project. Record a fi
 
 ## Installation
 
-Use Windows 11 x64 and PowerShell 7.5 or later with SHA3-256 support. Choose an edition in the [Download Center](docs-site/src/content/docs/en/start/downloads.md), verify its SHA-256, and extract or check out its exact application source to a short, writable path. Run setup from that directory.
+On Windows 11 x64, choose an edition in the [Download Center](docs-site/src/content/docs/en/start/downloads.md), verify the ZIP SHA-256, and extract it into a new, writable directory with a short path. Read the included `README-FIRST.txt`. Run `Install.cmd` from Command Prompt, wait for confirmation, then run `Start.cmd`.
+
+For development from a source branch, use PowerShell 7.5 or later with SHA3-256 support. Run setup from the source directory.
 
 ~~~powershell
 ./scripts/setup-windows.ps1
@@ -105,13 +107,13 @@ Setup verifies the pinned runtimes, installs locked dependencies and builds the 
 
 ## Quick start
 
-After installation, start the application from the source directory.
+For development from source, start the Original Edition from its source directory.
 
 ~~~powershell
-./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
+./scripts/start-windows.ps1 -DataDir ./data-original -Port 8764
 ~~~
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
+Open [http://127.0.0.1:8764/](http://127.0.0.1:8764/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
 
 ## Backup and recovery
 
@@ -119,7 +121,7 @@ Keep the SQLite backup and its SHA-256 sidecar together. Restore to a fresh dire
 
 ## Documentation
 
-The documentation is live on GitHub Pages in [English](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/). You can also [read the source pages](docs-site/src/content/docs/) or [build the site locally](docs-site/README.md).
+Browse the GitHub Pages site in [English](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/RetailForge-Studio/). You can also [read the source pages](docs-site/src/content/docs/) or [build the site locally](docs-site/README.md). See the [dual-edition maintenance policy](docs/architecture/DUAL-EDITION-MAINTENANCE.md) for shared changes.
 
 ## Tutorials
 

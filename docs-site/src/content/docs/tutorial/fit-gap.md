@@ -19,4 +19,4 @@ description: 记录有证据支持的标准适配，并查看修订需求对生�
 
 候选项提供评审输入。审批需要有来源证据、当前有效且已核验的合格能力。覆盖率与关键阻碍的含义见[业务方法](../../explanation/methods/)。
 
-验证见[适配差距浏览器测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m04.mjs) · [适配差距实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/fit_gap.py)。
+验证见[适配差距浏览器测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m04.mjs) · [适配差距实现](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/fit_gap.py)。

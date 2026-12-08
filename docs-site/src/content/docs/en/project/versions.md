@@ -9,8 +9,8 @@ Choose 08J for a new bilingual retail presales evaluation. If you need the earli
 
 | Topic | Original Edition | 08J Bilingual Edition |
 | --- | --- | --- |
-| Source of the current package | [`07297ba434b3`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/07297ba434b305187d78757ab0103bf2b49e9de5), branch `main` | [`2b268ec0b51b`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/2b268ec0b51be822f051a778af0fc3104982cd29), branch `feature/08j-bilingual-erp` |
-| Package | Verified Windows source archive of the Original Edition | Verified Windows source archive of the 08J Bilingual Edition |
+| RC.3 package source | [`d518c47622cb`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/d518c47622cbdf94649915ad51219e35ce3cda48) | [`8fc208c62417`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/8fc208c62417d94dcd2a4c7f43858864df4add3c) |
+| Package | Windows Launcher V1.0 RC.3 Original Edition ZIP | Windows Launcher V1.0 RC.3 Bilingual Edition ZIP |
 | Windows tools | Source pins CPython 3.14.10, SQLite 3.54.1, Node.js 24.23.0 and pnpm 12.23.0 | Installation verified the same pinned runtimes |
 | UI language | English default, Simplified Chinese switch and saved browser preference | Simplified Chinese default for fresh preferences and expanded localization across business workflows |
 | Questionnaire | Versioned rubric, scoring and coverage | Bilingual system-managed questionnaire labels. Historical rubric revision and user-entered evidence are preserved |
@@ -29,7 +29,7 @@ Choose 08J for a new bilingual retail presales evaluation. If you need the earli
 
 ## Install and validate
 
-Use [the download center](../../start/downloads/) to verify your chosen package. Both editions ran simultaneously with distinct ports and data directories. Keep separate application, data and backup directories for each edition.
+Use [the download center](../../start/downloads/) to verify your chosen package. Give each edition separate application, data and backup directories and distinct loopback ports. The earlier public source editions ran simultaneously on separate ports with separate data directories.
 
 Restoring a synthetic Original Edition backup in 08J migrated SQLite from schema 15 to 16, preserved the project records and attachment bytes, and passed integrity and foreign-key checks. Original Edition rejected the 08J schema 16 backup, preserved the input and left the target directory absent.
 
@@ -41,9 +41,9 @@ The [preview boundaries](../preview/) apply to local use. Office programs can in
 
 [Original API reference](../../reference/api/) · [Original database reference](../../reference/database/)
 
-The following snapshots were generated and independently checked against [08J source commit `d918efde0910`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/d918efde0910d8b1e5ba27e9a055bb6242222c10).
+The following snapshots were generated and independently checked against [08J source commit `d918efde0910`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/d918efde0910d8b1e5ba27e9a055bb6242222c10).
 
 - [08J OpenAPI JSON, 90 operations](../../../reference-files/openapi-08j.json)
 - [08J SQLite schema JSON, version 16](../../../reference-files/sqlite-schema-08j.json)
 
-For 08J implementation details, see its [schema 16 migration](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/migrations/0016_write_operations.sql), [scoring rubric text](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/core/maturity_text.json), and [installation and recovery walkthrough](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/docs/INSTALLATION.md).
+For 08J implementation details, see its [schema 16 migration](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/migrations/0016_write_operations.sql), [scoring rubric text](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/core/maturity_text.json), and [installation and recovery walkthrough](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/docs/INSTALLATION.md).

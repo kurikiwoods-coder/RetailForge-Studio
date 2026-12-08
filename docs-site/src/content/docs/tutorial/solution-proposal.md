@@ -18,4 +18,4 @@ description: 保存当前流程版本，固定已评审的需求，并批准虚�
 
 按需从已批准记录下载 DOCX、HTML 或流程 SVG。交接时保留审批版本和文件 SHA-256。关联输入发生变化导致草稿失效时，使用当前记录重新生成草稿，再提交审批。
 
-验证见[流程与提案浏览器测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08.mjs) · [提案审批浏览器测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs)。
+验证见[流程与提案浏览器测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m08.mjs) · [提案审批浏览器测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m08-approval.mjs)。

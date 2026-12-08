@@ -4,7 +4,7 @@ description: FastAPI 路由、请求与响应模式、本机回环 HTTP 行为�
 ---
 
 应用在 `/api/v1` 下注册 @@OPERATION_COUNT@@ 项操作。默认地址为 `http://127.0.0.1:8765`。
-[OpenAPI 3.1 JSON](/Retail-Solution-Workbench/reference-files/openapi.json)由实际 FastAPI 应用离线生成。已安装应用不提供 OpenAPI、Swagger UI 或 ReDoc 路由。
+[OpenAPI 3.1 JSON](/RetailForge-Studio/reference-files/openapi.json)由实际 FastAPI 应用离线生成。已安装应用不提供 OpenAPI、Swagger UI 或 ReDoc 路由。
 
 ## 调用本地 API
 
@@ -18,7 +18,7 @@ Invoke-RestMethod http://127.0.0.1:8765/api/v1/health
 API 下的 POST、PUT、PATCH、DELETE 需要 `Content-Type: application/json`。项目范围路由需要项目 ID。若模式要求 `revision`，应使用正在编辑记录的修订号。
 
 本地应用不提供用户账户、API 令牌或角色访问控制。报告或提案审批中的评审人是操作人员填写的工作流记录。
-[服务入口](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/__main__.py) · [请求中间件与异常处理](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/main.py)
+[服务入口](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/__main__.py) · [请求中间件与异常处理](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/main.py)
 
 ## 请求与响应模式
 
@@ -26,7 +26,7 @@ OpenAPI 下载列出已注册路由的类型、参数、状态和模式信息。
 
 知识上传端点读取有界 JSON 流，以 `DocumentInput` 或 `DocumentRevisionInput` 校验。新文档提供 `title`、`file_name`、`file_base64`，可选布尔值 `provider_eligible` 默认为 false。修订还需提供 `revision`。使用可信 TXT、Markdown 或 DOCX，解码文件上限 2 MiB。
 生成的 OpenAPI 补注 FastAPI 无法直接推导的上传模式、媒体类型和全局响应规则。
-[上传处理](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/knowledge.py) · [知识校验](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/knowledge.py) · [提案校验](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/solutions.py)
+[上传处理](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/knowledge.py) · [知识校验](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/knowledge.py) · [提案校验](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/solutions.py)
 
 | 文件响应 | 运行时媒体类型 |
 | --- | --- |

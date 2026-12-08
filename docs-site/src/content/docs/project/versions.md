@@ -9,8 +9,8 @@ description: 对比旧版公开源码与 08J 双语预览，了解已经核实�
 
 | 项目 | 原版 | 08J 双语版 |
 | --- | --- | --- |
-| 当前下载包源码 | [`07297ba434b3`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/07297ba434b305187d78757ab0103bf2b49e9de5)，分支 `main` | [`2b268ec0b51b`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/2b268ec0b51be822f051a778af0fc3104982cd29)，分支 `feature/08j-bilingual-erp` |
-| 安装包 | 已核验的 Windows 原版源码归档 | 已核验的 Windows 08J 双语版源码归档 |
+| RC.3 下载包源码 | [`d518c47622cb`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/d518c47622cbdf94649915ad51219e35ce3cda48) | [`8fc208c62417`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/8fc208c62417d94dcd2a4c7f43858864df4add3c) |
+| 安装包 | Windows Launcher V1.0 RC.3 原版 ZIP | Windows Launcher V1.0 RC.3 双语版 ZIP |
 | Windows 工具 | 源码锁定 CPython 3.14.10、SQLite 3.54.1、Node.js 24.23.0 和 pnpm 12.23.0 | 安装已核验相同的运行时锁定版本 |
 | 界面语言 | 默认英文，可切换简体中文并保存在浏览器 | 新偏好默认为简体中文，业务流程的本地化覆盖更广 |
 | 问卷 | 题库版本、评分与覆盖率 | 系统管理的问卷文本双语展示，保留历史题库修订及用户录入的证据 |
@@ -29,7 +29,7 @@ description: 对比旧版公开源码与 08J 双语预览，了解已经核实�
 
 ## 安装和验证
 
-用[下载中心](../../start/downloads/)校验所选版本。两版已在不同端口和独立数据目录中同时运行。请始终分开应用目录、数据目录和备份。
+用[下载中心](../../start/downloads/)校验所选版本。请分开应用目录、数据目录、备份和本机回环端口。此前的公开源码包已在不同端口和独立数据目录中同时运行。
 
 将原版的合成数据备份恢复到 08J 时，SQLite 模式从 15 迁移到 16，项目记录和附件字节保持一致，完整性与外键检查通过。原版拒绝恢复 08J 的模式 16 备份，保留原输入且未创建目标目录。
 
@@ -41,9 +41,9 @@ description: 对比旧版公开源码与 08J 双语预览，了解已经核实�
 
 [原版 API 参考](../../reference/api/) · [原版数据库参考](../../reference/database/)
 
-以下快照由 [08J 源码提交 `d918efde0910`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/d918efde0910d8b1e5ba27e9a055bb6242222c10) 生成并独立核验。
+以下快照由 [08J 源码提交 `d918efde0910`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/d918efde0910d8b1e5ba27e9a055bb6242222c10) 生成并独立核验。
 
 - [08J OpenAPI JSON，90 个操作](../../reference-files/openapi-08j.json)
 - [08J SQLite 模式 JSON，版本 16](../../reference-files/sqlite-schema-08j.json)
 
-08J 实现细节见[模式 16 迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/migrations/0016_write_operations.sql)、[评分标准文案](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/core/maturity_text.json)和[安装与恢复步骤](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/docs/INSTALLATION.zh-CN.md)。
+08J 实现细节见[模式 16 迁移](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/migrations/0016_write_operations.sql)、[评分标准文案](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/core/maturity_text.json)和[安装与恢复步骤](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/d918efde0910d8b1e5ba27e9a055bb6242222c10/docs/INSTALLATION.zh-CN.md)。

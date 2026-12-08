@@ -45,4 +45,4 @@ SQLite 副本包含上传文档、索引及已保存的版本化导出原始字�
 
 截图来自另一次使用合成数据的原版至 08J 迁移检查。已核验的兼容范围见[版本对照](../../project/versions/)。
 
-验证见[附件存储迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql) · [备份和恢复实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py)。
+验证见[附件存储迁移](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0012_knowledge.sql) · [备份和恢复实现](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/backup.py)。

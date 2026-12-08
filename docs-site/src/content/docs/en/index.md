@@ -27,7 +27,7 @@ hero:
 
 RetailForge Studio is an open-source, local-first workspace for retail ERP presales. Connect discovery evidence to business requirements, Fit-Gap decisions, process designs and reviewed solutions. The current Public Preview supports one user on a Windows 11 x64 workstation. Use trusted inputs and keep the API on loopback. Production deployments are outside the support scope. [Preview and security status](./project/preview/).
 
-[Original Application Source (main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [Version comparison](./project/versions/)
+[Original Application Source (main)](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [Version comparison](./project/versions/)
 
 ## Quick start
 
@@ -87,8 +87,8 @@ Retail ERP presales consultants and solution designers can keep interviews, fiel
 The React interface and FastAPI run on the same loopback origin. SQLite stores project data, revisions and evidence locally. [Explore the system boundaries and diagrams](./architecture/system/).
 
 <div class="themed-diagram">
-  <a href="/Retail-Solution-Workbench/diagrams/system-context.svg"><img src="/Retail-Solution-Workbench/diagrams/system-context.svg" alt="View the local system context diagram" loading="lazy"></a>
-  <a href="/Retail-Solution-Workbench/diagrams/system-context-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/system-context-dark.svg" alt="View the local system context diagram" loading="lazy"></a>
+  <a href="/RetailForge-Studio/diagrams/system-context.svg"><img src="/RetailForge-Studio/diagrams/system-context.svg" alt="View the local system context diagram" loading="lazy"></a>
+  <a href="/RetailForge-Studio/diagrams/system-context-dark.svg"><img src="/RetailForge-Studio/diagrams/system-context-dark.svg" alt="View the local system context diagram" loading="lazy"></a>
 </div>
 
 ## Learn and use the Workbench
@@ -106,4 +106,4 @@ Use the [Workbench operations guide](./guides/workbench/) for individual tasks.
 
 ## Project
 
-Read the [maintainer guide](./developer/contributing/), [preview support and roadmap](./project/preview/), [reference index](./reference/operations/) or [edition and data FAQ](./project/faq/). The source uses the MIT license. [GitHub project](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT license](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)
+Read the [maintainer guide](./developer/contributing/), [preview support and roadmap](./project/preview/), [reference index](./reference/operations/) or [edition and data FAQ](./project/faq/). The source uses the MIT license. [GitHub project](https://github.com/kurikiwoods-coder/RetailForge-Studio) · [MIT license](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/LICENSE)

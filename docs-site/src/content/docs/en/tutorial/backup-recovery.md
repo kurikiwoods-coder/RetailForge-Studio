@@ -45,4 +45,4 @@ The backup and restore checks should show both `integrity` and `foreign_keys` as
 
 The capture shows a separate Original-to-08J migration check with synthetic data. See the [edition comparison](../../project/versions/) for the verified compatibility limits.
 
-Verification: [attachment storage migration](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql) · [backup and restore implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py).
+Verification: [attachment storage migration](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0012_knowledge.sql) · [backup and restore implementation](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/backup.py).

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-公开文档提供[简体中文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/)和[英文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/)。
+公开文档提供[简体中文版](https://kurikiwoods-coder.github.io/RetailForge-Studio/)和[英文版](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/)。
 
 Starlight 文档站有独立 npm 锁文件。应用继续使用[应用安装指南](../docs/INSTALLATION.md)中的专用运行时和依赖锁。
 
@@ -16,7 +16,7 @@ npm ci --ignore-scripts --no-audit
 npm run dev
 ```
 
-打开 Astro 输出的基本路径，通常为 `http://localhost:4321/Retail-Solution-Workbench/`。站点根路径显示简体中文，`/en/` 显示英文。使用非标准路径的浏览器时设置 `DOCS_BROWSER_EXECUTABLE`。Linux 文档 CI 在构建前执行 `npx --no-install playwright-core install --with-deps chromium`。
+打开 Astro 输出的基本路径，通常为 `http://localhost:4321/RetailForge-Studio/`。站点根路径显示简体中文，`/en/` 显示英文。使用非标准路径的浏览器时设置 `DOCS_BROWSER_EXECUTABLE`。Linux 文档 CI 在构建前执行 `npx --no-install playwright-core install --with-deps chromium`。
 
 Node.js 公布了影响 26.x 的高危事项，计划于 2026 年 12 月 9 日或之后更新。已核对的 Windows 26.14.0 构建包含 OpenSSL 3.5.9。站点使用可信仓库内容生成静态文件。[Node 公告](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) · [OpenSSL 3.5 公告](https://openssl-library.org/news/vulnerabilities-3.5/)
 

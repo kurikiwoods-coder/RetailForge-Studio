@@ -18,4 +18,4 @@ description: 使用默认零售评分标准，关联访谈原文，并核对评�
 
 比较不同覆盖率或评分标准版本的评估前，查阅[业务方法](../../explanation/methods/)。可以用保存的评估继续[导出经审核的报告](../report-export/)。
 
-验证见[调研与成熟度浏览器测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m03.mjs) · [评估实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/maturity.py)。
+验证见[调研与成熟度浏览器测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m03.mjs) · [评估实现](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/maturity.py)。

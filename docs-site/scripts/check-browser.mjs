@@ -9,7 +9,7 @@ import { launchBrowser } from './browser.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
-const base = '/Retail-Solution-Workbench';
+const base = '/RetailForge-Studio';
 const capture = process.env.DOCS_EVIDENCE_DIR;
 const mime = new Map(Object.entries({
   '.html': 'text/html; charset=utf-8',
@@ -132,16 +132,17 @@ try {
           await page.waitForURL(site + downloads);
           const packageGuide = page.locator('.sl-markdown-content');
           const archiveTable = packageGuide.locator('table');
-          for (const archive of ['RetailForge-Studio-Original-Windows-x64-07297ba.zip', 'RetailForge-Studio-08J-Bilingual-Windows-x64-2b268ec.zip']) {
+          for (const archive of ['RetailForge-Studio-Original-Windows-x64-V1.0.zip', 'RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip']) {
             await archiveTable.getByText(archive, { exact: true }).waitFor();
-            await packageGuide.locator(`a[href$="/retailforge-public-preview-2026-12-06/${archive}"]`).waitFor();
+            await packageGuide.locator(`a[href="https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/${archive}"]`).waitFor();
           }
           await packageGuide.locator('a[href$="/project/versions/"]').first().click();
           await page.waitForURL(site + versions);
           await page.locator('.sl-markdown-content a[href$="/start/downloads/"]').click();
           await page.waitForURL(site + downloads);
-          await packageGuide.locator('a[href$="/installation/"]').click();
-          await page.waitForURL(site + start + 'installation/');
+          await packageGuide.locator('a[href$="/installation/#windows-launcher-v10-rc3"]').click();
+          await page.waitForURL(site + start + 'installation/#windows-launcher-v10-rc3');
+          await page.locator('h2#windows-launcher-v10-rc3').waitFor();
           results.push({ key: name + prefix + '/download-journey', status: 'PASS' });
         }
         for (const [home, query, target] of [

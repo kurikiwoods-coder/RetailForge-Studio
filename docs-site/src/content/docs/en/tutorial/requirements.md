@@ -26,4 +26,4 @@ Use a fresh synthetic project named **Receiving traceability lab**. Follow [Inst
 
 Requirement review in this exercise is the Fit-Gap decision on a specific revision and capability. You can trace which evidence and decisions the change affected. Continue with the [operations guide](../../guides/workbench/) for related tasks, or read [scoring and traceability](../../explanation/methods/) to understand how review status affects coverage.
 
-Verification: [Fit-Gap browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m04.mjs) · [traceability browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs).
+Verification: [Fit-Gap browser flow](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m04.mjs) · [traceability browser flow](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m06.mjs).

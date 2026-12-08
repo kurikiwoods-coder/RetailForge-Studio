@@ -8,7 +8,7 @@ import { parse } from 'yaml';
 const site = fileURLToPath(new URL('..', import.meta.url));
 const repository = resolve(site, '..');
 const dist = join(site, 'dist');
-const project = 'Retail-Solution-Workbench';
+const project = 'RetailForge-Studio';
 const owner = 'kurikiwoods-coder';
 const base = '/' + project;
 const origin = 'https://' + owner + '.github.io';

@@ -35,4 +35,4 @@ description: 创建并配置项目、记录证据、评审需求并生成带版�
 
 在**知识库**中上传可信文本、Markdown 或 DOCX，然后搜索项目术语。根据返回文段的引文创建证据，保留来源修订。配置可选提供方后，生成候选仍需人工审核才可采纳。未配置提供方时可以手动调研与检索。
 
-核验：[项目页面](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/web/src/project-detail.tsx) · [追溯测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs) · [知识库测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m07.mjs) · [提案审批测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs)
+核验：[项目页面](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/web/src/project-detail.tsx) · [追溯测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m06.mjs) · [知识库测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m07.mjs) · [提案审批测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m08-approval.mjs)

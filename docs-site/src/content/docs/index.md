@@ -27,7 +27,7 @@ hero:
 
 RetailForge Studio 是面向零售 ERP 售前的开源本地工作台。将调研证据关联到业务需求、适配差距决策、流程设计和经过评审的解决方案。当前公开预览适用于 Windows 11 x64 工作站上的单个用户。请使用可信输入，并保持 API 在本机回环地址。生产部署超出支持范围。[预览范围和安全状态](./project/preview/)。
 
-[原始应用源码（main 分支）](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [版本对照](./project/versions/)
+[原始应用源码（main 分支）](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [版本对照](./project/versions/)
 
 ## 快速开始
 
@@ -87,8 +87,8 @@ RetailForge Studio 是面向零售 ERP 售前的开源本地工作台。将调�
 React 界面与 FastAPI 共用一个本机回环地址。SQLite 在本地保存项目、修订和证据。[查看系统边界和架构图](./architecture/system/)。
 
 <div class="themed-diagram">
-  <a href="/Retail-Solution-Workbench/diagrams/zh/system-context.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/system-context.svg" alt="查看本机系统边界图" loading="lazy"></a>
-  <a href="/Retail-Solution-Workbench/diagrams/zh/system-context-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/system-context-dark.svg" alt="查看本机系统边界图" loading="lazy"></a>
+  <a href="/RetailForge-Studio/diagrams/zh/system-context.svg"><img src="/RetailForge-Studio/diagrams/zh/system-context.svg" alt="查看本机系统边界图" loading="lazy"></a>
+  <a href="/RetailForge-Studio/diagrams/zh/system-context-dark.svg"><img src="/RetailForge-Studio/diagrams/zh/system-context-dark.svg" alt="查看本机系统边界图" loading="lazy"></a>
 </div>
 
 ## 学习和使用工作台
@@ -106,4 +106,4 @@ React 界面与 FastAPI 共用一个本机回环地址。SQLite 在本地保存�
 
 ## 项目
 
-参阅[开发指南](./developer/contributing/)、[预览支持与路线图](./project/preview/)、[运维参考](./reference/operations/)或[版本与数据常见问题](./project/faq/)。源码采用 MIT 许可证。[GitHub 项目](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT 许可证](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)
+参阅[开发指南](./developer/contributing/)、[预览支持与路线图](./project/preview/)、[运维参考](./reference/operations/)或[版本与数据常见问题](./project/faq/)。源码采用 MIT 许可证。[GitHub 项目](https://github.com/kurikiwoods-coder/RetailForge-Studio) · [MIT 许可证](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/LICENSE)

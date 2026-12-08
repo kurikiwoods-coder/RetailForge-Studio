@@ -3,7 +3,7 @@ title: 开发与贡献
 description: 配置工程环境，了解仓库结构，并用一次性数据测试变更。
 ---
 
-先阅读[贡献流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.zh-CN.md)、[开发命令](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/DEVELOPMENT.zh-CN.md)和[行为准则](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CODE_OF_CONDUCT.zh-CN.md)。
+先阅读[贡献流程](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/CONTRIBUTING.zh-CN.md)、[开发命令](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/DEVELOPMENT.zh-CN.md)和[行为准则](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/CODE_OF_CONDUCT.zh-CN.md)。
 
 ## 开发环境
 
@@ -48,8 +48,10 @@ $pnpm = Join-Path $runtime "pnpm-$($lock.pnpm.version)/package/pnpm.exe"
 
 Windows 应用 CI 安装锁定的运行时和依赖，执行后端功能、浏览器、前端类型与构建，并验证两套合成数据。文档工作流独立运行文档检查。具体命令见仓库脚本。
 
+将共享改动同步到另一分支前，请阅读[双版本维护政策](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。
+
 ## 随变更更新证据和文档
 
 涉及公开行为、工作流、API、数据库、配置、安装或安全时，按项目文档技能进行影响评估。更新受影响的中英文页面、示意图和证据链接，重新生成相关引用并检查构建产物。提交说明包含验证步骤、迁移或兼容性影响，以及仍待验证的声明。
 
-[贡献指南](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.zh-CN.md) · [浏览器测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/README.zh-CN.md) · [Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/.github/workflows/windows-ci.yml) · [Fixture B 命令](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_m08_solutions.py)
+[贡献指南](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/CONTRIBUTING.zh-CN.md) · [浏览器测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/README.zh-CN.md) · [Windows CI](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/.github/workflows/windows-ci.yml) · [Fixture B 命令](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/test_m08_solutions.py)

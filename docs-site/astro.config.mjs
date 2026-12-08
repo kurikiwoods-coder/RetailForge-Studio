@@ -1,7 +1,7 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
-const base = '/Retail-Solution-Workbench';
+const base = '/RetailForge-Studio';
 const site = 'https://kurikiwoods-coder.github.io';
 const socialImage = site + base + '/brand/retailforge-social.png';
 const sections = [
@@ -52,7 +52,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image:alt', content: 'RetailForge Studio · Public Preview' } },
         { tag: 'meta', attrs: { name: 'twitter:image', content: socialImage } },
       ],
-      social: [{ icon: 'github', label: 'GitHub project', href: 'https://github.com/kurikiwoods-coder/Retail-Solution-Workbench' }],
+      social: [{ icon: 'github', label: 'GitHub project', href: 'https://github.com/kurikiwoods-coder/RetailForge-Studio' }],
       defaultLocale: 'root',
       locales: {
         root: { label: '简体中文', lang: 'zh-CN' },
