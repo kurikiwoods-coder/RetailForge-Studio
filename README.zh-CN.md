@@ -10,7 +10,9 @@
 
 RetailForge Studio 是面向零售 ERP 售前与方案工程的开源本地工作台。将调研证据关联到业务需求、适配差距决策、流程设计和经过评审的解决方案建议书。
 
-**公开预览。** 支持 Windows 11 x64 上的单用户本地运行。请使用可信输入文件，并让应用保持在本机回环地址。
+**开发预览 · 个人项目。** 原版和 08J 双语版均公开源代码并独立维护。两版均已通过 Windows 自动化 CI。独立的干净 Windows 11 环境安装验证和复合文档安全测试仍待完成。稳定版 V1.0 尚未发布。
+
+公开预览支持 Windows 11 x64 上的单用户本地运行。请使用可信输入文件，并让应用保持在本机回环地址。
 
 ## 下载
 
@@ -26,7 +28,7 @@ RetailForge Studio 是面向零售 ERP 售前与方案工程的开源本地工�
 
 [R8 历史下载](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/r8-public-preview-2026-12-06)继续提供原先的归档和 SHA-256。
 
-[下载中心](docs-site/src/content/docs/start/downloads.md) · [版本对照](docs-site/src/content/docs/project/versions.md) · [Windows 安装](docs-site/src/content/docs/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases)
+[下载中心](docs-site/src/content/docs/start/downloads.md) · [版本对照](docs-site/src/content/docs/project/versions.md) · [Windows 安装](docs-site/src/content/docs/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases) · [问题反馈](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues)
 
 [快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
 
