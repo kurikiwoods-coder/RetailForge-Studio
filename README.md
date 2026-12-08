@@ -44,7 +44,7 @@ The screenshot shows a saved process revision from a real browser session using 
 
    **08J RC.3 SHA-256** · `ebe72df5cdc7b90f5a7711d4c08617dc6f91bc74331cbffbd699024aa917e116`
 
-2. Extract the verified ZIP to a new, short, writable path on a local fixed drive with at least 1 GiB free. Read `README-FIRST.txt` in the package. First installation needs internet access and PowerShell 7.5 or later. Use a standard-user account and follow workstation security policy.
+2. Extract the verified ZIP to a new, short, writable path on a local fixed drive with at least 1 GiB free. Read `README-FIRST.txt` in the package. First installation needs internet access and PowerShell 7.5 or later with SHA3-256 support. RC.3 is unsigned and Windows may show a reputation warning. Use a standard-user account and follow workstation security policy.
 3. Open Command Prompt in the extracted directory. Run `Install.cmd`, wait for success, then run `Start.cmd`. Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Use `Stop.cmd` before moving the installation.
 
 RC.3 was built from 08J source `8fc208c62417d94dcd2a4c7f43858864df4add3c` and Original source `d518c47622cbdf94649915ad51219e35ce3cda48` respectively. The RC.3 package manifest records those frozen sources and checksums independently of current branch heads. [Published checksums](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/SHA256SUMS.txt) · [Windows installation guide](docs-site/src/content/docs/en/start/installation.md)

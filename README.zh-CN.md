@@ -44,7 +44,7 @@
 
    **08J RC.3 SHA-256** · `ebe72df5cdc7b90f5a7711d4c08617dc6f91bc74331cbffbd699024aa917e116`
 
-2. 将核验后的 ZIP 解压到本地固定驱动器上路径较短且可写的新目录，驱动器需有至少 1 GiB 可用空间。阅读包内的 `README-FIRST.txt`。首次安装需要联网，并使用 PowerShell 7.5 或更新版本。请使用标准用户账号并遵守工作站安全策略。
+2. 将核验后的 ZIP 解压到本地固定驱动器上路径较短且可写的新目录，驱动器需有至少 1 GiB 可用空间。阅读包内的 `README-FIRST.txt`。首次安装需要联网，并使用支持 SHA3-256 的 PowerShell 7.5 或更新版本。RC.3 未签名，Windows 可能显示信誉警告。请使用标准用户账号并遵守工作站安全策略。
 3. 在解压目录中打开命令提示符。运行 `Install.cmd`，等待成功后运行 `Start.cmd`。打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)。移动安装目录前运行 `Stop.cmd`。
 
 RC.3 的 08J 包来自 `8fc208c62417d94dcd2a4c7f43858864df4add3c`，原版包来自 `d518c47622cbdf94649915ad51219e35ce3cda48`。发布包清单记录两版冻结的源码和摘要，当前分支头独立更新。[已发布的校验清单](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/SHA256SUMS.txt) · [Windows 安装指南](docs-site/src/content/docs/start/installation.md)
