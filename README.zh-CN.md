@@ -121,6 +121,8 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 
 请将 SQLite 备份和 SHA-256 旁车文件一并保留。恢复时使用新目录，核对关键记录后再采用恢复副本。R8 跨版本测试验证了用合成数据将原版备份迁移到 08J。08J 到原版的恢复不受支持。两版并行时，应分别指定数据目录、备份位置和端口。[恢复指南](docs-site/src/content/docs/guides/recovery.md)
 
+[数据处理](docs/security/DATA-PRIVACY-AND-HANDLING.zh-CN.md) · [更新与回退](docs/operations/UPDATE-AND-ROLLBACK-POLICY.zh-CN.md) · [Windows 兼容性](docs/operations/WINDOWS-COMPATIBILITY-MATRIX.zh-CN.md) · [Windows 分发信任](docs/release/WINDOWS-DISTRIBUTION-TRUST.zh-CN.md)
+
 ## 项目文档
 
 通过 GitHub Pages 浏览[简体中文版](https://kurikiwoods-coder.github.io/RetailForge-Studio/)与[英文版](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/)，也可[阅读文档源文件](docs-site/src/content/docs/)或[在本地构建站点](docs-site/README.zh-CN.md)。共享改动的移植流程见[双版本维护政策](docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。

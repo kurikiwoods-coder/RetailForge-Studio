@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Use synthetic data. Keep credentials, customer data, private paths and databases out of reports and attachments.
-        For a suspected vulnerability, follow the [security policy](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.md) before posting.
+        For a suspected vulnerability, follow the [security policy](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/SECURITY.md) before posting.
   - type: dropdown
     id: area
     attributes:

@@ -121,6 +121,8 @@ Open [http://127.0.0.1:8764/](http://127.0.0.1:8764/) in Edge and leave PowerShe
 
 Keep the SQLite backup and its SHA-256 sidecar together. Restore to a fresh directory and verify key records before treating the restore as usable. The R8 cross-edition test migrated an Original backup with synthetic data into 08J. Restoration from 08J to Original is unsupported. For parallel use, assign each edition its own data directory, backup destination and port. [Recovery guide](docs-site/src/content/docs/en/guides/recovery.md)
 
+[Data handling](docs/security/DATA-PRIVACY-AND-HANDLING.md) · [Update and rollback](docs/operations/UPDATE-AND-ROLLBACK-POLICY.md) · [Windows compatibility](docs/operations/WINDOWS-COMPATIBILITY-MATRIX.md) · [Distribution trust](docs/release/WINDOWS-DISTRIBUTION-TRUST.md)
+
 ## Documentation
 
 Browse the GitHub Pages site in [English](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/RetailForge-Studio/). You can also [read the source pages](docs-site/src/content/docs/) or [build the site locally](docs-site/README.md). See the [dual-edition maintenance policy](docs/architecture/DUAL-EDITION-MAINTENANCE.md) for shared changes.
