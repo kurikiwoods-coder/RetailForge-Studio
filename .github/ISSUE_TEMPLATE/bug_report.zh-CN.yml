@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         请使用合成数据。请勿在报告或附件中上传凭据、客户数据、私有路径或数据库。
-        疑似漏洞请先阅读[安全政策](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.zh-CN.md)。
+        疑似漏洞请先阅读[安全政策](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/SECURITY.zh-CN.md)。
   - type: dropdown
     id: area
     attributes:

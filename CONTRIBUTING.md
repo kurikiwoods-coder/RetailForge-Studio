@@ -2,11 +2,11 @@ English | [简体中文](CONTRIBUTING.zh-CN.md)
 
 # Contributing
 
-Open a [GitHub issue](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/issues/new/choose) for a reproducible bug or a proposal that changes project scope. Use [Support](SUPPORT.md) for setup and workflow questions, and follow the [security policy](SECURITY.md) for suspected vulnerabilities.
+Open a [GitHub issue](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues/new/choose) for a reproducible bug or a proposal that changes project scope. Use [Support](SUPPORT.md) for setup and workflow questions, and follow the [security policy](SECURITY.md) for suspected vulnerabilities.
 
 ## Prepare a change
 
-1. Start from the branch appropriate for the change. Use names such as `docs/clarify-restore`, `fix/report-export`, or `feat/workflow-name`.
+1. Start from `main` for Original or `08j` for 08J Bilingual. Target that branch in the pull request. For changes shared by both editions, follow the [dual-edition maintenance policy](docs/architecture/DUAL-EDITION-MAINTENANCE.md).
 2. Follow the [pinned development setup](DEVELOPMENT.md). Use synthetic examples and disposable data directories. Keep customer records, tokens, local configuration, database copies, and generated artifacts out of commits.
 3. Keep the diff focused. Follow the code style of adjacent files, keep migrations numbered and ordered, and preserve upstream attribution when touching reused code.
 4. Use short, imperative commit subjects with a type prefix, for example `docs: clarify the restore check` or `fix: retain the selected report revision`.

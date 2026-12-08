@@ -2,7 +2,7 @@
 
 # Dual-edition maintenance
 
-The branch policy assigns Original to `main` and the 08J Bilingual Edition to `08j`. Target the appropriate branch with a pull request. Keep both edition histories and protect their long-lived refs against force pushes and deletion. Apply the stable release gates before merging launcher candidates.
+The branch policy assigns Original to `main` and the 08J Bilingual Edition to `08j`. Target the appropriate branch with a pull request. Keep both edition histories and protect their long-lived refs against force pushes and deletion. Source merges require reviewed changes, valid history, a basic build, applicable passing CI, correct edition separation, accurate documentation and clearance of known critical security findings and exposed secrets. Apply G3, G8, G9, G12 and all other stable-release gates before declaring Stable V1.0.
 
 The [Windows Launcher RC.3 prerelease](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) records the package source commits separately from the moving edition branches. The G3 compound document security case and independent clean Windows 11 standard-user installation checks G8 and G9 remain open.
 
@@ -30,6 +30,12 @@ Determine ownership from both branch trees and nearby tests before opening a pul
 Synchronize an edition-only change only after reviewing an explicit shared requirement. Review shared fixes individually and keep divergent branch merges out of routine synchronization.
 
 ## Versions and releases
+
+| Status | Evidence |
+| --- | --- |
+| `PUBLIC_SOURCE_AVAILABLE` | The edition source is publicly accessible at a verified Git commit. |
+| `PREVIEW_AVAILABLE` | A prerelease contains independently verified artifacts linked to their source commits. Outstanding checks are recorded. |
+| `STABLE_RELEASED` | All stable acceptance gates passed and the stable release assets have been verified. |
 
 Use semantic product versions `MAJOR.MINOR.PATCH`. An edition label stays separate from the version. For example, `1.0.0 · 08J Bilingual Edition` labels the edition without making the stable build a SemVer prerelease. Reserve suffixes such as `-rc.3` for prerelease versions. Existing V1.0 RC artifacts retain their published filenames and bytes.
 
