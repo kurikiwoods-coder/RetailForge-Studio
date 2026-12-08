@@ -27,4 +27,4 @@ description: 创建三年期的价值场景，对比总拥有成本、投资回�
 
 结果用于比较输入假设。应用对同一币种的现金流按未折现金额计算，库存资金释放单列于 ROI 之外。TCO 为零时无法计算 ROI。回收期的分支见[计算方法](../../explanation/methods/)，情景待审阅时可按[报告导出教程](../report-export/)操作。
 
-验证见[价值场景与报告浏览器流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [财务计算实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/scenarios.py)。
+验证见[价值场景与报告浏览器流程](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m05.mjs) · [财务计算实现](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/scenarios.py)。

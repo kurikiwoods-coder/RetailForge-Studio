@@ -59,4 +59,4 @@ description: 查阅运行时变量、本地数据操作、输出格式和常见 
 | 500 | SQLite 内部错误。保留数据库，私下处理诊断信息。 |
 | 503 | 存储可能暂时繁忙或界面未构建。查看响应，数据库锁定响应包括 `Retry-After`。 |
 
-[运行时设置](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/config.py) · [CLI 解析器](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/__main__.py) · [HTTP 边界](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/main.py) · [文档上传校验](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/knowledge.py)
+[运行时设置](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/config.py) · [CLI 解析器](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/__main__.py) · [HTTP 边界](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/main.py) · [文档上传校验](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/knowledge.py)

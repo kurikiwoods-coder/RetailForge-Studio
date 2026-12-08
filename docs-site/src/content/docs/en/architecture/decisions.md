@@ -15,7 +15,7 @@ These records summarize observable implementation choices in the preview source.
 
 **Consequences:** One local URL serves the application. The documented trust boundary is one local user and trusted inputs. Network-facing deployment and multi-user identity are outside the supported configuration.
 
-Evidence: [loopback CLI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/__main__.py) · [HTTP policy](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/main.py).
+Evidence: [loopback CLI](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/__main__.py) · [HTTP policy](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/apps/api/main.py).
 
 ## ADR 002 · SQLite store with transactional migrations
 
@@ -27,7 +27,7 @@ Evidence: [loopback CLI](https://github.com/kurikiwoods-coder/Retail-Solution-Wo
 
 **Consequences:** A database file and its verified backup carry private work products. Treat both as sensitive. Migrations and backup/restore tests must accompany relevant schema changes.
 
-Evidence: [migration engine](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/database.py) · [knowledge FTS schema](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql) · [backup behavior](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py).
+Evidence: [migration engine](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/database.py) · [knowledge FTS schema](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/migrations/0012_knowledge.sql) · [backup behavior](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/backup.py).
 
 ## ADR 003 · Revision-pinned, human-approved outputs
 
@@ -39,4 +39,4 @@ Evidence: [migration engine](https://github.com/kurikiwoods-coder/Retail-Solutio
 
 **Consequences:** New input revisions can make pending drafts stale. Users review the change and create a current draft, while prior exported bytes remain associated with their historical version.
 
-Evidence: [report workflow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/reports.py) · [proposal workflow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/solutions.py) · [approval regression](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs).
+Evidence: [report workflow](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/reports.py) · [proposal workflow](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/solutions.py) · [approval regression](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m08-approval.mjs).

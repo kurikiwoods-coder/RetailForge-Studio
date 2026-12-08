@@ -25,4 +25,4 @@ $python = './.runtime/python/python.exe'
 
 恢复命令对旁车执行有界读取，将数据库复制到暂存区，校验 SHA-256，检查并迁移暂存库，再写入正式恢复路径。目标数据目录必须不存在。打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 检查项目和记录。若上传过知识附件，重跑已知查询并核对文档和修订。恢复失败时先阅读 CLI 错误，核对备份与旁车是否配对。
 
-核验：[备份和恢复源码](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py) · [数据库检查](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/database.py) · [摘要回归](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_backup_sidecar.py) · [方案与恢复用例](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_m08_solutions.py)
+核验：[备份和恢复源码](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/backup.py) · [数据库检查](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/database.py) · [摘要回归](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/test_backup_sidecar.py) · [方案与恢复用例](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/test_m08_solutions.py)

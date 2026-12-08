@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-The public documentation is available in [English](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/).
+The public documentation is available in [English](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/RetailForge-Studio/).
 
 The Starlight site has an independent npm lockfile. The product still uses the runtime and dependency locks described in the [application installation guide](../docs/INSTALLATION.md).
 
@@ -16,7 +16,7 @@ npm ci --ignore-scripts --no-audit
 npm run dev
 ```
 
-Open the base path announced by Astro, approximately `http://localhost:4321/Retail-Solution-Workbench/`. The root shows Simplified Chinese and `/en/` shows English. For a Chrome-family binary outside the default install, set `DOCS_BROWSER_EXECUTABLE`. On Linux documentation CI, run `npx --no-install playwright-core install --with-deps chromium` before the build.
+Open the base path announced by Astro, approximately `http://localhost:4321/RetailForge-Studio/`. The root shows Simplified Chinese and `/en/` shows English. For a Chrome-family binary outside the default install, set `DOCS_BROWSER_EXECUTABLE`. On Linux documentation CI, run `npx --no-install playwright-core install --with-deps chromium` before the build.
 
 Node.js announced a High issue in the 26.x line, with vendor updates planned on or after December 9, 2026. The checked 26.14.0 Windows build includes OpenSSL 3.5.9. The site build uses trusted repository content and emits static files. See the [Node advisory](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) and [OpenSSL 3.5 advisories](https://openssl-library.org/news/vulnerabilities-3.5/).
 

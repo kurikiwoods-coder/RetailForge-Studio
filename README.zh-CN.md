@@ -1,29 +1,57 @@
 简体中文 | [English](README.md)
 
-# Retail Solution Workbench · 零售数字化售前咨询工作台
+[原始应用源码（main 分支）](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [08J 双语应用源码](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j)
 
-面向零售 ERP 售前与方案设计的开源工作台。将门店调研证据关联到需求、适配差距决策、财务情景和经评审的交付物。
+![RetailForge 模块化 F 标志](docs/assets/brand/retailforge-icon.svg)
 
-[![main 分支的 Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
-[![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
+# RetailForge Studio
+
+**从复杂业务到工程化解决方案。**
+
+RetailForge Studio 是面向零售 ERP 售前与方案工程的开源本地工作台。将调研证据关联到业务需求、适配差距决策、流程设计和经过评审的解决方案建议书。
 
 **公开预览。** 支持 Windows 11 x64 上的单用户本地运行。请使用可信输入文件，并让应用保持在本机回环地址。
 
-[安装](#安装) · [快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
+## 下载
+
+[Windows Launcher V1.0 RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) 提供原版和 08J 双语版 ZIP。RC.3 已通过 Windows 开发主机上的 CMD 安装与启动检查。干净环境的标准用户验收、资源管理器双击安装验收及复合主动文档测试仍待完成。
+
+- [**下载原版 ZIP**](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-Original-Windows-x64-V1.0.zip) · 源码 `d518c47`。
+- [**下载 08J 双语版 ZIP**](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip) · 源码 `8fc208c`。
+
+| Windows Launcher RC.3 ZIP | SHA-256 |
+| --- | --- |
+| 原版 | `d998a2fdb9bff47c9b48c639c1b96cc2616f93491e51d0bbc6e488a0c5f29d1d` |
+| 08J 双语版 | `ebe72df5cdc7b90f5a7711d4c08617dc6f91bc74331cbffbd699024aa917e116` |
+
+[R8 历史下载](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/r8-public-preview-2026-12-06)继续提供原先的归档和 SHA-256。
+
+[下载中心](docs-site/src/content/docs/start/downloads.md) · [版本对照](docs-site/src/content/docs/project/versions.md) · [Windows 安装](docs-site/src/content/docs/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases)
+
+[快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
+
+[![main 分支的 Windows CI](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
+[![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
 ## 应用截图
 
-[![工作台中已保存的库存对账 AS-IS 流程，显示步骤、修订和流程图](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
+[![RetailForge Studio 项目工作区，展示合成零售数据](docs-site/public/product/retailforge/dashboard-zh.webp)](docs-site/public/product/retailforge/dashboard-zh.webp)
 
-截图为真实 Microsoft Edge 会话中保存的库存对账流程修订，使用合成数据。[浏览九张应用截图](docs/SCREENSHOT-INVENTORY.zh-CN.md) · [打开七秒门店收货演示 GIF](docs/screenshots/workbench-process-demo.gif)
+截图来自 Windows 11 上 Microsoft Edge 中运行的 RetailForge Studio，使用合成零售数据。[创建项目](docs-site/public/product/retailforge/project-creation.webp) · [需求与追溯](docs-site/public/product/retailforge/requirements.webp) · [适配差距评审](docs-site/public/product/retailforge/fit-gap.webp) · [流程设计](docs-site/public/product/retailforge/process-design.webp) · [方案评审](docs-site/public/product/retailforge/solution-design.webp) · [报告导出](docs-site/public/product/retailforge/report-export.webp) · [英文工作区](docs-site/public/product/retailforge/dashboard-en.webp)
+
+[浏览 R8 应用截图](docs/SCREENSHOT-INVENTORY.zh-CN.md) · [打开七秒 R8 门店收货演示 GIF](docs/screenshots/workbench-process-demo.gif)
 
 ## 项目简介
 
-Retail Solution Workbench 支持在同一台工作站上进行零售 ERP 售前与方案设计。顾问、解决方案架构师与评估人员可以在本地整理巡店记录、干系人访谈和试点计划。
+RetailForge Studio 支持在同一台工作站上进行零售 ERP 售前与方案设计。早期公开版本使用 Retail Solution Workbench 名称。
 
 ## 项目用途
 
 零售项目中的调研证据、需求、成本和决策通常分散在多个文件中。工作台将这些记录关联起来，让评审人员能追溯评估使用的证据、选择能力的依据，以及报告或解决方案建议书采用的修订版本。本项目为个人开源项目，目前以源码预览形式提供。
+
+## 适用人群
+
+零售 ERP 售前顾问、业务分析师与解决方案架构师可以使用工作台整理巡店记录、干系人访谈和试点决策。
 
 ## 核心功能
 
@@ -55,9 +83,21 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 | 文档 | Astro、Starlight、Mermaid |
 | 浏览器检查 | Microsoft Edge、Playwright |
 
+## 版本对照
+
+| 范围 | 原版 | 08J 双语版 |
+| --- | --- | --- |
+| 界面语言 | 默认英文，可切换简体中文 | 默认简体中文，中英文覆盖更广 |
+| 业务流程 | 调研、需求、适配差距、财务情景、流程设计和经评审的导出 | 保留核心流程，扩大问卷、评分、错误提示和导出的双语覆盖 |
+| R8 备份数据结构 | SQLite schema 15 | SQLite schema 16 |
+
+[比较两版功能与源代码参考](docs-site/src/content/docs/project/versions.md)。
+
 ## 安装
 
-使用 Windows 11 x64 和支持 SHA3-256 的 PowerShell 7.5 或更高版本。将源码克隆或下载到路径较短且可写的目录，然后在该目录运行：
+在 Windows 11 x64 上从[下载中心](docs-site/src/content/docs/start/downloads.md)选择版本，先校验 ZIP 的 SHA-256，再解压到路径较短、可写的新建目录。阅读包内的 `README-FIRST.txt`，从命令提示符运行 `Install.cmd`，看到成功提示后运行 `Start.cmd`。
+
+从分支源码开发时，使用支持 SHA3-256 的 PowerShell 7.5 或更高版本，在源码目录运行：
 
 ~~~powershell
 ./scripts/setup-windows.ps1
@@ -67,17 +107,21 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 
 ## 快速开始
 
-安装完成后，在源码目录启动应用。
+从源码安装后，在原版源码目录运行以下命令。
 
 ~~~powershell
-./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
+./scripts/start-windows.ps1 -DataDir ./data-original -Port 8764
 ~~~
 
-用 Edge 打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)，并保持 PowerShell 运行。首次启动会应用迁移，并在指定数据目录创建 `workbench.sqlite3`。跟做[首个售前项目教程](#教程)，使用合成数据创建项目。
+用 Edge 打开 [http://127.0.0.1:8764/](http://127.0.0.1:8764/)，并保持 PowerShell 运行。首次启动会应用迁移，并在指定数据目录创建 `workbench.sqlite3`。跟做[首个售前项目教程](#教程)，使用合成数据创建项目。
+
+## 备份与恢复
+
+请将 SQLite 备份和 SHA-256 旁车文件一并保留。恢复时使用新目录，核对关键记录后再采用恢复副本。R8 跨版本测试验证了用合成数据将原版备份迁移到 08J。08J 到原版的恢复不受支持。两版并行时，应分别指定数据目录、备份位置和端口。[恢复指南](docs-site/src/content/docs/guides/recovery.md)
 
 ## 项目文档
 
-文档站已发布到 GitHub Pages，提供[简体中文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/)和[英文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/)。也可[阅读文档源文件](docs-site/src/content/docs/)或[在本地构建站点](docs-site/README.zh-CN.md)。
+通过 GitHub Pages 浏览[简体中文版](https://kurikiwoods-coder.github.io/RetailForge-Studio/)与[英文版](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/)，也可[阅读文档源文件](docs-site/src/content/docs/)或[在本地构建站点](docs-site/README.zh-CN.md)。共享改动的移植流程见[双版本维护政策](docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。
 
 ## 教程
 
@@ -97,6 +141,10 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 ## 路线图
 
 项目持续跟踪文档发布、本地安装和恢复、运行时维护与可复现问题。维护者评审优先级后再安排工作。[路线图](ROADMAP.zh-CN.md) · [更新日志](CHANGELOG.zh-CN.md)
+
+## 开发与测试
+
+从目标应用版本的源码分支开始开发。现有检查覆盖 Python 后端测试、TypeScript、前端生产构建以及使用合成输入的浏览器工作流。文档站检查双语路由、链接、搜索和渲染后的无障碍表现。[开发环境与测试命令](DEVELOPMENT.zh-CN.md) · [浏览器工作流检查](tests/browser/README.zh-CN.md)
 
 ## 参与贡献
 

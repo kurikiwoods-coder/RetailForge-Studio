@@ -24,4 +24,4 @@ description: 固定成熟度评估和价值场景版本，批准报告并验证�
 
 报告导出和方案提案的审批各有流程。相关任务见[工作台操作指南](../../guides/workbench/)，分享输出时继续遵守[公开预览限制](../../project/preview/)。
 
-验证见[价值测算与报告浏览器测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [报告实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/reports.py)。
+验证见[价值测算与报告浏览器测试](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m05.mjs) · [报告实现](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/reports.py)。

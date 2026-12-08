@@ -5,7 +5,29 @@ description: Install the pinned Workbench runtime, configure a local data direct
 
 The application preview supports Windows 11 x64 and runs for one user on the local workstation. Use PowerShell 7.5 or later with SHA3-256 support and a short, writable source directory. Use trusted local inputs and keep the database private.
 
+## Windows Launcher V1.0 RC.3
+
+Choose the correct edition in the [Download Center](../downloads/), verify and keep the downloaded ZIP, and extract every file into a new, writable local folder with a short path. With Windows long-path support disabled, setup requires a path of 120 characters or fewer. If setup reports the Node.js path length limit, choose a shorter extraction path. RC.3 passed CMD installation and lifecycle checks on a Windows development host. Explorer double-click installation and clean-machine standard-user acceptance remain open.
+
+The launcher package provides these action files.
+
+| File | Action |
+| --- | --- |
+| `Install.cmd` | Verify installation files, install pinned dependencies and build the UI |
+| `Start.cmd` | Start the loopback service and open the default browser after a health check |
+| `Stop.cmd` | Verify the identity of this instance and request shutdown |
+| `Backup.cmd` | Create a SQLite snapshot and its SHA-256 sidecar through the existing backup workflow |
+| `Repair.cmd` | Check the runtime, port, frontend build and existing database |
+
+Read the package's `README-FIRST.txt`. Open Command Prompt in the extracted folder, run `Install.cmd` and wait for confirmation, then run `Start.cmd`. Initial setup needs at least 1 GB of free space and access to the pinned dependency sources. The application dependencies stay under `.runtime/` in the extracted folder. Setup reuses an existing verified installation. If a compatible PowerShell is missing, approve the prompted WinGet installation from the official Microsoft source or follow Microsoft's PowerShell 7.5+ installation instructions.
+
+If Windows blocks scripts that carry a downloaded-file origin marker, supply the original ZIP when prompted and check its official release checksum. Approve processing the listed project scripts only when system policy permits and you trust their source. Contact IT when organizational policy requires signatures or prohibits scripts. The launcher preserves the global PowerShell policy. Windows SmartScreen may still warn about unsigned files.
+
+Original uses `data-original` and port `8764`. 08J uses `data-08j` and port `8765`. Both data directories are relative to their respective extraction folders. A port conflict prompts for an alternate local port or exits, leaving unrelated processes running. Logs are under `.launcher/logs/`. Use `Stop.cmd` before moving an installation folder. Preserve legacy databases and transfer copies through the existing backup and recovery workflow.
+
 ## Install and launch
+
+Use these PowerShell steps for earlier source ZIPs.
 
 1. Open the source root in **PowerShell 7** (`pwsh`).
 2. Run setup. It verifies downloads against the Windows runtime lock, installs hash-locked Python packages, installs the frontend from its frozen pnpm lockfile, and builds the Vite application. The first run needs access to the official package sources unless the verified downloads and packages are already available locally.
@@ -38,4 +60,4 @@ The browser should open **Overview**. If port 8765 is occupied, restart with a f
 
 Continue with [your first retail engagement](../../tutorial/first-workflow/).
 
-Source and verification: [application runtime lock](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/scripts/windows-runtime.lock.json) · [startup script](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/scripts/start-windows.ps1) · [canonical installation guide](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/docs/INSTALLATION.md) · [security and runtime notices](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.md).
+Source and verification: [application runtime lock](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/scripts/windows-runtime.lock.json) · [startup script](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/scripts/start-windows.ps1) · [canonical installation guide](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/docs/INSTALLATION.md) · [security and runtime notices](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/SECURITY.md).

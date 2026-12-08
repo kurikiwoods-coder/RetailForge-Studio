@@ -27,4 +27,4 @@ Base TCO is **130,000** (100,000 + 3 × 10,000). Total benefits are **180,000**.
 
 Treat the result as a comparison of your assumptions. The app uses undiscounted cash flows in one currency, and inventory capital release appears separately from ROI. With zero TCO, ROI is unavailable. See the [calculation rules](../../explanation/methods/#tco-roi-and-payback) for payback cases and [export a report](../../guides/workbench/#create-and-export-a-report) when the scenario is ready for review.
 
-Verification: [scenario and report browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [financial calculation implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/scenarios.py).
+Verification: [scenario and report browser flow](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/tests/browser/m05.mjs) · [financial calculation implementation](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/core/scenarios.py).
