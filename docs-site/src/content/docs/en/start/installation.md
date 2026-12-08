@@ -21,13 +21,15 @@ The launcher package provides these action files.
 
 Read the package's `README-FIRST.txt`. Open Command Prompt in the extracted folder, run `Install.cmd` and wait for confirmation, then run `Start.cmd`. Initial setup needs at least 1 GB of free space and access to the pinned dependency sources. The application dependencies stay under `.runtime/` in the extracted folder. Setup reuses an existing verified installation. If a compatible PowerShell is missing, approve the prompted WinGet installation from the official Microsoft source or follow Microsoft's PowerShell 7.5+ installation instructions.
 
-If Windows blocks scripts that carry a downloaded-file origin marker, supply the original ZIP when prompted and check its official release checksum. Approve processing the listed project scripts only when system policy permits and you trust their source. Contact IT when organizational policy requires signatures or prohibits scripts. The launcher preserves the global PowerShell policy. Windows SmartScreen may still warn about unsigned files.
+If Windows marks scripts as downloaded from the internet, the launcher compares eligible local ZIPs with the official GitHub asset size and SHA-256. Keep the official ZIP name or the browser's numbered copy. Supply its full path if prompted. If GitHub metadata is unavailable or rate-limited, keep the ZIP and retry later. If the ZIP or extracted checksum list differs, download the matching edition or extract its verified ZIP into a fresh folder.
+
+Approve clearing the mark from the listed scripts only after the launcher verifies the package and your organization permits it. Contact IT if policy blocks execution. The launcher preserves the global PowerShell policy. Windows SmartScreen may still warn about unsigned files.
 
 Original uses `data-original` and port `8764`. 08J uses `data-08j` and port `8765`. Both data directories are relative to their respective extraction folders. A port conflict prompts for an alternate local port or exits, leaving unrelated processes running. Logs are under `.launcher/logs/`. Use `Stop.cmd` before moving an installation folder. Preserve legacy databases and transfer copies through the existing backup and recovery workflow.
 
 ## Install and launch
 
-Use these PowerShell steps for earlier source ZIPs.
+Use these PowerShell steps for a source checkout or earlier source ZIP. Use a short, writable folder. With Windows long-path support disabled, setup requires a path of 120 characters or fewer. If setup reports a Node.js path length limit, move to a shorter path. The pinned Node.js runtime measures its profile path in UTF-8 bytes.
 
 1. Open the source root in **PowerShell 7** (`pwsh`).
 2. Run setup. It verifies downloads against the Windows runtime lock, installs hash-locked Python packages, installs the frontend from its frozen pnpm lockfile, and builds the Vite application. The first run needs access to the official package sources unless the verified downloads and packages are already available locally.

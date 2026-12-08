@@ -48,6 +48,8 @@ Install the browser test dependencies from their separate npm lockfile and use t
 
 The Windows application CI installs pinned runtimes and dependencies, runs backend functional and browser suites, builds and typechecks the frontend, and validates both synthetic fixtures. The docs workflow runs the documentation checks independently. See the repository scripts for exact commands.
 
+Windows application CI runs on pushes to `main` or `feature/windows-launcher-original` and on pull requests targeting `main`. The separate launcher workflow builds and verifies the ZIP for the checked-out commit on a hosted Windows runner. On a clean Windows 11 x64 client, run the launcher smoke test and verify double-click installation and startup in Explorer.
+
 Read the [dual-edition maintenance policy](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/docs/architecture/DUAL-EDITION-MAINTENANCE.md) before synchronizing a shared change to the other branch.
 
 ## Update evidence and documentation with a change

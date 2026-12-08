@@ -48,6 +48,8 @@ $pnpm = Join-Path $runtime "pnpm-$($lock.pnpm.version)/package/pnpm.exe"
 
 Windows 应用 CI 安装锁定的运行时和依赖，执行后端功能、浏览器、前端类型与构建，并验证两套合成数据。文档工作流独立运行文档检查。具体命令见仓库脚本。
 
+推送到 `main` 或 `feature/windows-launcher-original`，或提交以 `main` 为目标的拉取请求时，会触发 Windows 应用 CI。独立启动器工作流在托管 Windows 运行器上构建并核验所检出提交的 ZIP。请在干净的 Windows 11 x64 客户端运行启动器冒烟测试，并在文件资源管理器中验证双击安装和启动流程。
+
 将共享改动同步到另一分支前，请阅读[双版本维护政策](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/main/docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。
 
 ## 随变更更新证据和文档

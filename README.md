@@ -10,7 +10,9 @@
 
 An open-source, local-first workspace for retail ERP presales and solution engineering.
 
-**Public Preview.** For one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
+**Development Preview — Personal Project.** Original and 08J Bilingual are publicly available and maintained separately. Both editions have passed automated Windows CI. Independent clean Windows 11 installation verification and the compound document security test remain pending. Stable V1.0 has yet to be declared.
+
+The Public Preview supports one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
 
 ## Downloads
 

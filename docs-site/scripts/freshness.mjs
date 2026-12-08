@@ -91,7 +91,7 @@ for (const page of plan.pages) {
   for (const path of new Set(paths)) {
     const content = await readFile(join(repository, path));
     // Keep text hashes independent of checkout CRLF policy. Binary assets retain raw-byte hashes.
-    const isText = /\.(?:css|example|json|lock|md|mdx|mjs|mmd|ps1|py|sql|toml|ts|tsx|txt|ya?ml)$/.test(path) || /(?:^|\/)LICENSE$/.test(path);
+    const isText = /\.(?:cmd|css|example|json|lock|md|mdx|mjs|mmd|ps1|py|sql|toml|ts|tsx|txt|ya?ml)$/.test(path) || /(?:^|\/)LICENSE$/.test(path);
     const bytes = isText
       ? content.toString('utf8').replaceAll('\r\n', '\n') : content;
     digests[path] = createHash('sha256').update(bytes).digest('hex');
