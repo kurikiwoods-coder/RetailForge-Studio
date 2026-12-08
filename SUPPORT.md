@@ -7,7 +7,7 @@ Retail Solution Workbench is a personal open-source Public Preview. The supporte
 - For setup, startup, or recoverability, use the [installation and recovery guide](docs/INSTALLATION.md).
 - For a repeatable workflow, see the [Workbench operations guide](docs-site/src/content/docs/en/guides/workbench.md) and [synthetic screenshot inventory](docs/SCREENSHOT-INVENTORY.md).
 - For scope, input, and runtime limits, read the [Public Preview limitations](docs/security/public-preview-limitations.md).
-- For a reproducible non-security issue, use [GitHub Issues](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/issues). Include the commit or version, Windows version, steps using synthetic input, expected and actual behavior, and relevant sanitized output.
+- For a reproducible non-security issue, use [GitHub Issues](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues). Include the edition, commit or version, Windows version, steps using synthetic input, expected and actual behavior, and relevant sanitized output.
 - For a suspected vulnerability, use the private route in the [security policy](SECURITY.md).
 
 Keep customer information, credentials, machine paths, and databases out of issues and attachments. Keep local data and backups private. Store the SQLite backup with its checksum sidecar and test recovery in a fresh directory before relying on it.

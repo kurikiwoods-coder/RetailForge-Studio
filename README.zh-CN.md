@@ -85,6 +85,10 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 
 用 Edge 打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)，并保持 PowerShell 运行。首次启动会应用迁移，并在指定数据目录创建 `workbench.sqlite3`。跟做[首个售前项目教程](#教程)，使用合成数据创建项目。
 
+## 备份与恢复
+
+运行 `Backup.cmd`，将 SQLite 备份和 SHA-256 校验文件一并保管。恢复到新建的 08J 数据目录后，核对关键记录。合成测试验证了原版 schema 15 备份可迁移到 08J schema 16。请保留原版备份以便回退。08J 备份无法恢复到原版。[恢复指南](docs-site/src/content/docs/guides/recovery.md)
+
 ## 项目文档
 
 可阅读已发布的[简体中文文档](https://kurikiwoods-coder.github.io/RetailForge-Studio/)和[英文文档](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/)，也可[阅读文档源文件](docs-site/src/content/docs/)、[在本地构建站点](docs-site/README.zh-CN.md)或查阅[双版本维护政策](docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md)。
@@ -99,6 +103,11 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 ## API 与数据库参考
 
 [FastAPI 操作与数据结构](docs-site/src/content/docs/reference/api.md) · [SQLite 数据结构、关系与迁移](docs-site/src/content/docs/reference/database.md) · [配置、CLI 与导出格式](docs-site/src/content/docs/reference/operations.md)
+
+## Windows 预览版运维
+
+- [数据隐私与处理](docs/security/DATA-PRIVACY-AND-HANDLING.zh-CN.md) · [更新与回退](docs/operations/UPDATE-AND-ROLLBACK-POLICY.zh-CN.md)
+- [Windows 分发信任](docs/release/WINDOWS-DISTRIBUTION-TRUST.zh-CN.md) · [Windows 兼容性矩阵](docs/operations/WINDOWS-COMPATIBILITY-MATRIX.zh-CN.md)
 
 ## 安全与已知限制
 
