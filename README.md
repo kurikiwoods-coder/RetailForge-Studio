@@ -1,130 +1,88 @@
-[简体中文](README.zh-CN.md) | English
+English | [简体中文](README.zh-CN.md)
 
-# RetailForge Studio · 08J Bilingual Edition
+# RetailForge Studio — 08J Bilingual Edition
 
-An open-source workbench for retail ERP presales and solution design. Connect store discovery evidence to requirements, Fit-Gap decisions, financial scenarios and reviewed deliverables.
+<img src="apps/web/src/assets/retailforge-icon.png" alt="RetailForge Studio logo" width="48">
+
+A local-first retail ERP presales and solution design workbench for consultants, solution architects and evaluators. Use one workspace to connect store discovery evidence to requirements, Fit-Gap decisions, financial scenarios and reviewed deliverables.
 
 [![Windows CI on 08j](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml/badge.svg?branch=08j)](https://github.com/kurikiwoods-coder/RetailForge-Studio/actions/workflows/windows-ci.yml)
 [![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/RetailForge-Studio)](LICENSE)
 
-**Development Preview — Personal Project.** The source is public. Original and the 08J Bilingual Edition are maintained separately. This preview runs on Windows 11 x64 for one local user. Use trusted inputs and keep the application on loopback.
+**Personal open-source project · Public Preview.** Intended for Windows 11 x64, one local user and trusted input files. The application serves the browser on loopback.
 
-[Install](#installation) · [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
+[Install on Windows](#install-on-windows) · [Documentation](#documentation) · [Security and preview limits](#security-and-preview-limits)
 
-## Editions and downloads
+## Choose an edition
 
-[Original source](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) · [08J Bilingual source](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j) · [Windows Launcher RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3) · [All releases](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases) · [Issue tracker](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues)
+| Edition | Source branch | Windows x64 RC.3 package |
+| --- | --- | --- |
+| 08J Bilingual Edition | [`08j`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/08j) | [Download 08J ZIP](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip) |
+| Original Edition | [`main`](https://github.com/kurikiwoods-coder/RetailForge-Studio/tree/main) | [Download Original ZIP](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/RetailForge-Studio-Original-Windows-x64-V1.0.zip) |
 
-The Original source branch tracks the original application. The 08J Bilingual source branch adds English and Simplified Chinese language switching and localized workflows. Download the Windows launchers from the RC.3 prerelease, which lists both ZIPs, their exact source commits, SHA-256 values and acceptance evidence.
+08J starts in Simplified Chinese on first use and remembers an operator's choice of English or Chinese. The application localizes the maturity questionnaire and scoring guidance, supported API validation messages and supported reports and proposal exports. Imported evidence and user-entered content keep their original wording. The editions are maintained independently. [RC.3 release notes and package manifest](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3)
 
-Automated application, packaging and documentation CI has run. RC.3 passed CMD installation and startup checks on a Windows development host. Independent clean Windows 11 standard-user and Explorer double-click installation acceptance (G8 and G9), the G3 compound document security case and the complete G12 stable-release regression remain open. The project is still a development preview. Stable V1.0 remains pending. Use separate install folders, data folders and ports when running both editions.
+## From discovery to proposal
 
-## Application screenshots
+[![Saved stock reconciliation process showing its AS-IS revision, steps and diagram](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
 
-[![Saved AS-IS stock reconciliation process in the Workbench with its steps, revision and diagram](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
+The screenshot shows a saved process revision from a real browser session using synthetic data. [Application screenshots](docs/SCREENSHOT-INVENTORY.md) · [Store receiving demo](docs/screenshots/workbench-process-demo.gif)
 
-A saved stock reconciliation revision from a real Microsoft Edge session with synthetic data. [Browse nine application screens](docs/SCREENSHOT-INVENTORY.md) · [Open the seven-second store-receiving demo GIF](docs/screenshots/workbench-process-demo.gif)
+1. Define the customer, stakeholders, store scope and assumptions. Record discovery evidence and keep trusted reference documents in the local knowledge base.
+2. Score business maturity against a versioned rubric, trace requirements to evidence and assess Fit-Gap against candidate capabilities.
+3. Compare TCO, ROI and payback, version AS-IS and TO-BE process designs, then review and approve proposals and reports for export.
 
-## Introduction
+[Try a synthetic store receiving pilot](docs-site/src/content/docs/en/tutorial/first-workflow.md)
 
-RetailForge Studio supports retail ERP presales and solution design on one workstation. It gives consultants, solution architects and evaluators a local workspace for store walkthroughs, stakeholder interviews and pilot planning.
+## Install on Windows
 
-## Purpose
+1. Download and keep the 08J ZIP. In PowerShell, compute its SHA-256 and compare it to the value below. Use the actual ZIP path.
 
-Retail engagements often leave discovery evidence, requirements, costs and decisions in separate files. The workbench connects those records so reviewers can see which evidence supports an assessment, why a capability was selected and which revisions inform a report or proposal. This personal open-source project is available as a source preview.
+   ~~~powershell
+   Get-FileHash -Algorithm SHA256 -LiteralPath './RetailForge-Studio-08J-Bilingual-Windows-x64-V1.0.zip'
+   ~~~
 
-## Key features
+   **08J RC.3 SHA-256** · `ebe72df5cdc7b90f5a7711d4c08617dc6f91bc74331cbffbd699024aa917e116`
 
-- **Project scope.** Manage customers, stakeholders, store scope and assumptions.
-- **Discovery and knowledge.** Record sources and evidence, import trusted documents and search local references.
-- **Assessment and requirements.** Score maturity against a versioned rubric, check coverage and track requirement revisions and dependencies.
-- **Fit-Gap.** Evaluate candidate product capabilities against requirements and record classifications and decisions.
-- **Financial scenarios.** Compare total cost of ownership (TCO), benefits, return on investment (ROI) and payback.
-- **Design and outputs.** Save AS-IS and TO-BE process revisions, approve proposals and reports, and download versioned artifacts.
-- **Recovery.** Verify a local SQLite backup and restore it to a fresh directory with the CLI.
+2. Extract the verified ZIP to a new, short, writable path on a local fixed drive with at least 1 GiB free. Read `README-FIRST.txt` in the package. First installation needs internet access and PowerShell 7.5 or later. Use a standard-user account and follow workstation security policy.
+3. Open Command Prompt in the extracted directory. Run `Install.cmd`, wait for success, then run `Start.cmd`. Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Use `Stop.cmd` before moving the installation.
 
-## Architecture
+RC.3 was built from 08J source `8fc208c62417d94dcd2a4c7f43858864df4add3c` and Original source `d518c47622cbdf94649915ad51219e35ce3cda48` respectively. The RC.3 package manifest records those frozen sources and checksums independently of current branch heads. [Published checksums](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/download/windows-launcher-v1.0-rc.3/SHA256SUMS.txt) · [Windows installation guide](docs-site/src/content/docs/en/start/installation.md)
 
-**Local request path** · Browser UI → FastAPI on loopback → Python domain services → SQLite
+### Back up and restore
 
-The Vite-built UI and JSON API share a local HTTP origin. Domain services check project scope and pinned revisions before persisting records, evidence, attachments and artifacts in SQLite. The standard manual workflow uses these local components. Optional Ollama integration uses a separately configured local endpoint. [Repository architecture](docs/ARCHITECTURE.md) · [Architecture guide](docs-site/src/content/docs/en/architecture/system.md) · [System context diagram source](docs-site/diagrams/system-context.mmd)
-
-## Business workflow
-
-Create **Northstar Market** and a **Store receiving pilot** project. Record a fictional interview about delivery discrepancies, grade the retail maturity assessment and link the same evidence to an Inventory requirement. Review a sample capability, compare the pilot's costs and benefits, and save current and proposed process revisions. Approve a proposal and a report from the reviewed inputs before downloading the approved outputs.
-
-## Technology stack
-
-| Area | Technology |
-| --- | --- |
-| Frontend | React, TypeScript and Vite |
-| Backend and CLI | FastAPI and Python |
-| Storage | SQLite, with numbered migrations |
-| Documentation | Astro, Starlight and Mermaid |
-| Browser checks | Microsoft Edge and Playwright |
-
-## Installation
-
-On Windows 11 x64, download and keep the 08J Bilingual ZIP from [Windows Launcher RC.3](https://github.com/kurikiwoods-coder/RetailForge-Studio/releases/tag/windows-launcher-v1.0-rc.3). Verify its SHA-256 against the release checksums and extract it to a new, writable directory with a short path. Read the package's `README-FIRST.txt` for prerequisites, updates, backup and recovery. Open Command Prompt in the extracted folder, run `Install.cmd`, wait for confirmation, then run `Start.cmd`. 08J opens at [http://127.0.0.1:8765/](http://127.0.0.1:8765/). First installation needs internet access and PowerShell 7.5 or later.
-
-For development from source, clone or download the branch you want into a short, writable directory. Use PowerShell 7.5 or later with SHA3-256 support and run from the source directory.
-
-~~~powershell
-./scripts/setup-windows.ps1
-~~~
-
-Setup verifies the pinned runtimes, installs locked dependencies and builds the frontend. The first installation needs access to the official package sources when verified caches are unavailable. [Windows installation, settings and troubleshooting](docs-site/src/content/docs/en/start/installation.md)
-
-## Quick start
-
-After installation, start the application from the source directory.
-
-~~~powershell
-./scripts/start-windows.ps1 -DataDir ./data-08j -Port 8765
-~~~
-
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
-
-## Backup and recovery
-
-Run `Backup.cmd` and keep the SQLite backup with its SHA-256 sidecar. Restore into a fresh 08J data directory and check the restored records. Synthetic tests verified migration of an Original schema 15 backup into 08J schema 16. Keep the Original backup for rollback. Restoration from 08J to Original is unsupported. [Recovery guide](docs-site/src/content/docs/en/guides/recovery.md)
+Keep the two editions in separate installation folders. 08J uses `data-08j` and port `8765`. Original uses `data-original` and port `8764`. Run `Backup.cmd` and keep the SQLite snapshot and `.sha256` sidecar together. Restore into a fresh data directory. Synthetic RC.3 tests verified Original schema 15 → 08J schema 16. Retain the Original backup for rollback. 08J → Original is unsupported. [Recovery guide](docs-site/src/content/docs/en/guides/recovery.md)
 
 ## Documentation
 
-Read the published documentation in [English](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/RetailForge-Studio/). You can also [read the source pages](docs-site/src/content/docs/), [build the site locally](docs-site/README.md) or consult the [dual-edition maintenance policy](docs/architecture/DUAL-EDITION-MAINTENANCE.md).
+Browser UI → loopback FastAPI → Python domain services → SQLite. The React and TypeScript frontend is built with Vite and served on the API's local origin. Manual work requires no model provider. Optional Ollama assistance uses a separately configured local endpoint for eligible document excerpts and retains human review. [System architecture and diagrams](docs-site/src/content/docs/en/architecture/system.md)
 
-## Tutorials
-
-- [Your first retail presales project](docs-site/src/content/docs/en/tutorial/first-workflow.md) · [Business maturity assessment](docs-site/src/content/docs/en/tutorial/maturity-assessment.md)
-- [Requirements and traceability](docs-site/src/content/docs/en/tutorial/requirements.md) · [Fit-Gap assessment](docs-site/src/content/docs/en/tutorial/fit-gap.md)
-- [Financial evaluation](docs-site/src/content/docs/en/tutorial/financial-evaluation.md) · [Solution proposal](docs-site/src/content/docs/en/tutorial/solution-proposal.md)
-- [Report export](docs-site/src/content/docs/en/tutorial/report-export.md) · [Backup and recovery](docs-site/src/content/docs/en/tutorial/backup-recovery.md)
-
-## API and database references
-
-[FastAPI operations and schemas](docs-site/src/content/docs/en/reference/api.md) · [SQLite schema, relationships and migrations](docs-site/src/content/docs/en/reference/database.md) · [Configuration, CLI and export formats](docs-site/src/content/docs/en/reference/operations.md)
-
-## Operating the Windows preview
-
+- [Public docs in English](https://kurikiwoods-coder.github.io/RetailForge-Studio/en/) · [Public docs in Simplified Chinese](https://kurikiwoods-coder.github.io/RetailForge-Studio/)
+- [08J API reference](docs-site/src/content/docs/en/reference/api.md) · [08J database schema](docs-site/src/content/docs/en/reference/database.md) · [Configuration, CLI and formats](docs-site/src/content/docs/en/reference/operations.md)
 - [Data privacy and handling](docs/security/DATA-PRIVACY-AND-HANDLING.md) · [Update and rollback](docs/operations/UPDATE-AND-ROLLBACK-POLICY.md)
 - [Windows distribution trust](docs/release/WINDOWS-DISTRIBUTION-TRUST.md) · [Windows compatibility matrix](docs/operations/WINDOWS-COMPATIBILITY-MATRIX.md)
+- [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
-## Security and known limitations
+## Develop from source
 
-The preview supports single-user loopback operation on Windows 11 x64 with trusted inputs. Keep the preview out of production and the API off the public internet. Some active security checks remain untested. Keep the database and backups private. Consult the runtime disclosures and verify backup restoration before relying on a copy. [Security policy and Windows runtime disclosures](SECURITY.md) · [Public Preview scope](docs-site/src/content/docs/en/project/preview.md)
+Use Windows 11 x64 and PowerShell 7.5 or later with SHA3-256 support. Clone `08j` into a writable local directory. Setup verifies pinned runtimes, installs locked dependencies and builds the frontend.
 
-## Roadmap
+~~~powershell
+git clone --branch 08j https://github.com/kurikiwoods-coder/RetailForge-Studio.git
+Set-Location RetailForge-Studio
+./scripts/setup-windows.ps1
+& ./.runtime/python/python.exe -B -m unittest discover -s tests -v
+./scripts/start-windows.ps1 -DataDir ./data-08j -Port 8765
+~~~
 
-The project tracks documentation publication, local installation and recovery, runtime maintenance and reproducible issues. The maintainer reviews priorities before scheduling work. [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+[Development and test guide](DEVELOPMENT.md) · [Dual-edition maintenance](docs/architecture/DUAL-EDITION-MAINTENANCE.md) · [Documentation maintenance skill](.agents/skills/oss-project-docs/SKILL.md)
 
-## Contributing
+## Security and preview limits
 
-Use a focused branch and synthetic inputs. Include reproducible verification evidence when opening a pull request and update affected English and Chinese documentation. [Contribution guide](CONTRIBUTING.md) · [Development guide](DEVELOPMENT.md) · [Support](SUPPORT.md) · [Documentation maintenance skill](.agents/skills/oss-project-docs/SKILL.md)
+Keep the API local and use trusted files. Production deployment is outside the preview's scope. RC.3 is a prerelease with partial acceptance. The compound active-document check (G3) is `NOT_RUN`. Independent clean Windows 11 x64 standard-user installation and Explorer launch (G8/G9) remain `BLOCKED`. The full stable-release regression (G12) remains `BLOCKED`. [Security policy and runtime notices](SECURITY.md) · [Public Preview limits](docs/security/public-preview-limitations.md)
 
-## License
+## Support, contribution and license
 
-Project-owned Workbench code uses the [MIT License](LICENSE), copyright 2026 kurikiwoods-coder. Third-party components and adapted materials retain their applicable terms. [Third-party notices](THIRD-PARTY-NOTICES.md) · [Provenance exceptions](THIRD-PARTY-PROVENANCE-EXCEPTIONS.md)
+Use synthetic examples when reporting issues or contributing. Keep project records and private diagnostics out of public issues. Follow the security policy to report suspected vulnerabilities privately. [Issue tracker](https://github.com/kurikiwoods-coder/RetailForge-Studio/issues) · [Support](SUPPORT.md) · [Contribution guide](CONTRIBUTING.md)
 
-## Acknowledgements
-
-The documentation uses Astro Starlight and Mermaid and follows Diátaxis. Workflows from agent-docs and doc-superpowers and structural ideas from Best-README-Template informed the presentation. The community policy adapts Contributor Covenant 2.1. [Documentation provenance](docs-site/upstream-skills-provenance.md) · [Open-source attribution](OPEN-SOURCE-ATTRIBUTION.md)
+Project-owned code uses the [MIT License](LICENSE), copyright 2026 kurikiwoods-coder. Third-party components and adapted material retain their applicable terms. [Third-party notices](THIRD-PARTY-NOTICES.md) · [Provenance exceptions](THIRD-PARTY-PROVENANCE-EXCEPTIONS.md) · [Open-source attribution](OPEN-SOURCE-ATTRIBUTION.md) · [Documentation provenance](docs-site/upstream-skills-provenance.md)
