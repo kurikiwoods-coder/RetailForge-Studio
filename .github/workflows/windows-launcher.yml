@@ -2,9 +2,9 @@ name: Windows Launcher packaging
 
 on:
   push:
-    branches: [main, feature/08j-bilingual-erp, feature/windows-launcher-original, feature/windows-launcher-08j]
+    branches: [main, 08j, feature/08j-bilingual-erp, feature/windows-launcher-original, feature/windows-launcher-08j]
   pull_request:
-    branches: [main, feature/08j-bilingual-erp]
+    branches: [main, 08j, feature/08j-bilingual-erp]
 
 permissions:
   contents: read

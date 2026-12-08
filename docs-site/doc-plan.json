@@ -645,6 +645,8 @@
       "category": "how-to",
       "sources": [
         "CONTRIBUTING.md",
+        "docs/architecture/DUAL-EDITION-MAINTENANCE.md",
+        "docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md",
         "scripts/setup-windows.ps1",
         "scripts/windows-runtime.lock.json",
         ".github/workflows/windows-ci.yml",
@@ -1493,6 +1495,8 @@
       "category": "how-to",
       "sources": [
         "CONTRIBUTING.md",
+        "docs/architecture/DUAL-EDITION-MAINTENANCE.md",
+        "docs/architecture/DUAL-EDITION-MAINTENANCE.zh-CN.md",
         "scripts/setup-windows.ps1",
         "scripts/windows-runtime.lock.json",
         ".github/workflows/windows-ci.yml",

@@ -48,7 +48,9 @@ Install the browser test dependencies from their separate npm lockfile and use t
 
 The Windows application CI installs pinned runtimes and dependencies, runs backend functional and browser suites, builds and typechecks the frontend, and validates both synthetic fixtures. The docs workflow runs the documentation checks independently. See the repository scripts for exact commands.
 
-Windows application CI runs on pushes to `feature/windows-launcher-08j` and on pull requests targeting `feature/08j-bilingual-erp`. The separate launcher workflow builds and verifies the ZIP for the exact candidate commit on a hosted Windows runner. On a clean Windows 11 x64 client, run the launcher smoke test and verify double-click installation and startup in Explorer.
+Windows application CI covers pushes to `08j` and pull requests targeting it. The run reports the selected backend count and marks the G3 compound active-document case as `NOT_RUN`, pending separate verification. Read the [dual-edition maintenance policy](https://github.com/kurikiwoods-coder/RetailForge-Studio/blob/08j/docs/architecture/DUAL-EDITION-MAINTENANCE.md) before synchronizing a shared change to the other branch.
+
+The separate launcher workflow builds and verifies the ZIP for the exact candidate commit on a hosted Windows runner. On a clean Windows 11 x64 client, run the launcher smoke test and verify double-click installation and startup in Explorer.
 
 ## Update evidence and documentation with a change
 
